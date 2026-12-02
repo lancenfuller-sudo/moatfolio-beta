@@ -6,6 +6,7 @@
 <title>Moatfolio: Build your castle. Widen your moat. (Beta)</title>
 <meta name="description" content="Moatfolio: bilingual (English/Spanish) value-investing education in the Graham, Buffett and Munger tradition. Pick 3 to 5 wonderful businesses, widen your moat and build a second income. A Quantum Ridge Capital LLC product, alongside Flow Fund. Example data; not affiliated with Berkshire Hathaway, Warren Buffett, Morningstar, Disney or Camelot.">
 <meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://rsms.me/"><link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="assets/icon-64.png">
@@ -15,11 +16,9 @@
 <meta property="og:title" content="Moatfolio: Build your castle. Widen your moat.">
 <meta property="og:description" content="Fewer stocks. Wider moats. Get in the Flow. Then build your moat. English & Español.">
 <meta property="og:image" content="assets/moatfolio-app-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles2.css">
+<link rel="stylesheet" href="calm.css">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><img src="assets/moatfolio-mark.svg" alt="" width="132" height="132"><div class="sp-word" data-wordmark>MOAT<span class="dot">FOLIO</span></div><div class="sp-tag" data-i18n-html="hero.h1"></div><div class="sp-bar"><i></i></div></div>
@@ -37,16 +36,14 @@
     <span class="beta">BETA</span>
   </a>
   <nav class="links" aria-label="Main">
-    <a href="#throne" data-i18n="nav.throne"></a>
-    <a href="#five" data-i18n="nav.five"></a>
-    <a href="#watch" data-i18n="nav.watch"></a>
-    <a href="#income" data-i18n="nav.income"></a>
-    <a href="#lab" data-i18n="nav.lab"></a>
-    <a href="#avalon" data-i18n="nav.avalon"></a>
-    <a href="#owl" data-i18n="nav.owl"></a>
-    <a href="#squire" class="pill" data-i18n="nav.squire"></a>
+    <a href="#" data-view="home" data-i18n="nav2.home"></a>
+    <a href="#" data-view="five" data-i18n="nav2.five"></a>
+    <a href="#" data-view="lab" data-i18n="nav2.lab"></a>
+    <a href="#" data-view="owl" data-i18n="nav2.owl"></a>
+    <a href="#" data-view="throne" data-i18n="nav2.throne"></a>
   </nav>
   <div class="prefs">
+    <button class="icon-btn" id="btnTheme" type="button" aria-label="Light / dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
     <button class="icon-btn" id="btnSearch" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
     <button class="icon-btn" id="btnSettings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
     <div class="lang" role="group" aria-label="Language / Idioma">
@@ -58,10 +55,37 @@
       </select>
     </label>
   </div>
+  <div class="practice-strip" id="pstrip"><i></i><span data-i18n="pm.badge"></span></div>
 </header>
 <div class="live-bar" id="liveBar" role="status"></div>
 
 <main>
+<!-- THE KING'S THRONE -->
+<section class="throne" id="throne"><div id="throneBox"><div class="skel-wrap"><div class="skel big"></div><div class="skel"></div><div class="skel"></div></div></div></section>
+
+<!-- THE CASTLE (dashboard) -->
+<div class="section-head castle-head reveal"><p class="eyebrow" data-i18n="dash.eyebrow"></p><h2 data-i18n="dash.h2"></h2></div>
+<section class="dash reveal" id="dash">
+  <div class="glass dash-card">
+    <div class="dash-top">
+      <div>
+        <p class="dash-label"><span id="dashLabelTxt"></span> <span class="tag-ex" data-i18n="dash.illus"></span></p>
+        <div class="big-num" id="dashNum">$0</div>
+        <p class="delta"><span class="pill up" id="dashPill"></span> <span class="muted small" id="dashSub"></span></p>
+      </div>
+      <img class="dash-owl" src="assets/owl-avatar.png" alt="" width="64" height="64">
+    </div>
+    <canvas id="dashChart" class="dash-chart" aria-label="Portfolio value chart" role="img"></canvas>
+    <div class="ranges" id="ranges"><button data-r="1D" class="on">1D</button><button data-r="1W">1W</button><button data-r="1M">1M</button><button data-r="3M">3M</button><button data-r="1Y">1Y</button><button data-r="ALL">ALL</button></div>
+  </div>
+  <div class="dash-side">
+    <div class="side-head"><h3 data-i18n="dash.picks"></h3><a href="#five" class="link" data-i18n="dash.seeAll"></a></div>
+    <div class="swipe" id="pickCards"></div>
+    <div class="side-head"><h3 data-i18n="dash.watch"></h3></div>
+    <div class="watch glass" id="watchMini"></div>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-copy reveal">
@@ -87,32 +111,6 @@
     <div class="float-card fc2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l3 2V7l3 2V5l3 2 3-2v4l3-2v4l3-2v12z"/></svg></span><div><b data-i18n="hero.f2"></b><small data-i18n="hero.f2s"></small></div></div>
     <div class="float-card fc3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8M15 8h5v5"/></svg></span><div><b data-i18n="hero.f3"></b><small data-i18n="hero.f3s"></small></div></div>
     <p class="owl-name" data-i18n-html="hero.owl"></p>
-  </div>
-</section>
-
-<!-- THE KING'S THRONE -->
-<section class="throne" id="throne"><div id="throneBox"><div class="skel-wrap"><div class="skel big"></div><div class="skel"></div><div class="skel"></div></div></div></section>
-
-<!-- THE CASTLE (dashboard) -->
-<div class="section-head castle-head reveal"><p class="eyebrow" data-i18n="dash.eyebrow"></p><h2 data-i18n="dash.h2"></h2></div>
-<section class="dash reveal" id="dash">
-  <div class="glass dash-card">
-    <div class="dash-top">
-      <div>
-        <p class="dash-label"><span id="dashLabelTxt"></span> <span class="tag-ex" data-i18n="dash.illus"></span></p>
-        <div class="big-num" id="dashNum">$0</div>
-        <p class="delta"><span class="pill up" id="dashPill"></span> <span class="muted small" id="dashSub"></span></p>
-      </div>
-      <img class="dash-owl" src="assets/owl-avatar.png" alt="" width="64" height="64">
-    </div>
-    <canvas id="dashChart" class="dash-chart" aria-label="Portfolio value chart" role="img"></canvas>
-    <div class="ranges" id="ranges"><button data-r="1D" class="on">1D</button><button data-r="1W">1W</button><button data-r="1M">1M</button><button data-r="3M">3M</button><button data-r="1Y">1Y</button><button data-r="ALL">ALL</button></div>
-  </div>
-  <div class="dash-side">
-    <div class="side-head"><h3 data-i18n="dash.picks"></h3><a href="#five" class="link" data-i18n="dash.seeAll"></a></div>
-    <div class="swipe" id="pickCards"></div>
-    <div class="side-head"><h3 data-i18n="dash.watch"></h3></div>
-    <div class="watch glass" id="watchMini"></div>
   </div>
 </section>
 
@@ -299,6 +297,8 @@
 </section>
 
 <!-- LIBRARY -->
+<section class="practice" id="practice"><div id="practiceBox"></div></section>
+
 <section class="library" id="library">
   <div class="banner reveal">
     <div><p class="eyebrow" data-i18n="lib.eyebrow"></p><h2 data-i18n="lib.h2"></h2><p class="sub" data-i18n="lib.sub"></p></div>
@@ -382,20 +382,22 @@
     <nav><a href="https://quantumridgecapital.com" target="_blank" rel="noopener">Quantum Ridge Capital</a><a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a><a href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener" data-i18n="foot.letters"></a></nav>
   </div>
   <div class="f-family"><span data-i18n="foot.family"></span> · <b>QRC</b> <i>/</i> <b>Flow Fund</b> <i>/</i> <b data-brand></b></div>
+  <p class="f-broker" data-i18n="foot.broker"></p>
   <div class="disclaimer">
     <p class="qrc-disc" data-i18n="d.5"></p><p data-i18n-html="d.0"></p><p data-i18n-html="d.1"></p><p data-i18n-html="d.2"></p><p data-i18n="d.3"></p><p data-i18n="d.4"></p><p class="copy" id="copy"></p>
   </div>
 </footer>
 
 <nav class="tabbar" aria-label="App">
-  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-i18n="tab.home"></span></a>
-  <a href="#five" data-tab="five"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><span data-i18n="tab.five"></span></a>
-  <a href="#watch" data-tab="watch"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span data-i18n="tab.watch"></span></a>
-  <a href="#income" data-tab="income"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8M15 8h5v5"/></svg><span data-i18n="tab.income"></span></a>
-  <a href="#lab" data-tab="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001.3 2h13.4A1.5 1.5 0 0020 19l-6-10V3"/></svg><span data-i18n="tab.lab"></span></a>
-  <a href="#owl" data-tab="owl"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="11" r="3"/><circle cx="15.5" cy="11" r="3"/><path d="M4 6l3 2M20 6l-3 2M11 16l1 1.5 1-1.5"/></svg><span data-i18n="tab.owl"></span></a>
+  <a href="#" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-i18n="tab.home"></span></a>
+  <a href="#" data-view="five"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><span data-i18n="tab.five"></span></a>
+  <a href="#" data-view="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001.3 2h13.4A1.5 1.5 0 0020 19l-6-10V3"/></svg><span data-i18n="tab.lab"></span></a>
+  <a href="#" data-view="owl"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="11" r="3"/><circle cx="15.5" cy="11" r="3"/><path d="M4 6l3 2M20 6l-3 2M11 16l1 1.5 1-1.5"/></svg><span data-i18n="tab.owl"></span></a>
+  <a href="#" data-view="throne"><svg viewBox="0 0 24 24"><path d="M5 20V9l3 2 4-6 4 6 3-2v11zM5 20h14"/></svg><span data-i18n="tab.throne"></span></a>
 </nav>
+<div class="sheet tsheet" id="tsheet" hidden><div class="sheet-bg"></div><div class="sheet-panel glass" id="tsheetPanel"></div></div>
 <div class="sheet" id="sheet" hidden><div class="sheet-bg"></div><div class="sheet-panel glass" id="sheetPanel"></div></div>
+<script src="calm-pre.js"></script>
 <script src="brand.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n2.js"></script>
@@ -416,5 +418,7 @@
 <script src="sheets.js"></script>
 <script src="tour.js"></script>
 <script src="app.js"></script>
+<script src="trade.js"></script>
+<script src="views.js"></script>
 </body>
 </html>
