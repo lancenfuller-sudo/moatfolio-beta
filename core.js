@@ -14,8 +14,8 @@ W.money = (n, d = 0) => { try { return new Intl.NumberFormat(W.loc(), {style: 'c
 W.nf = (n, d = 0) => new Intl.NumberFormat(W.loc(), {maximumFractionDigits: d, minimumFractionDigits: d}).format(n);
 W.pct = (n, d = 1) => new Intl.NumberFormat(W.loc(), {style: 'percent', maximumFractionDigits: d, minimumFractionDigits: d}).format(n);
 W.esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-W.C = {core: '#DFFFFF', ice: '#BFF6FF', hi: '#6FE3FF', cyan: '#00D8FF', deep: '#0096C7', fill: '#0A4F6B', slate: '#9FB2C4', neg: '#FF4D6D'};
-W.SLICE = ['#00D8FF', '#6FE3FF', '#0096C7', '#BFF6FF', '#4F7FA8'];
+W.C = {core: '#FFFFFF', ice: '#E8FBFF', hi: '#00C8F0', cyan: '#00C8F0', deep: '#00A8CC', fill: '#0A3A45', slate: '#A1A1A8', neg: '#FF3B4E', caution: '#FFFFFF'};
+W.SLICE = ['#00C8F0', '#7AE6F8', '#00A8CC', '#FFFFFF', '#FF3B4E'];
 W.rng = seed => { let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let x = s; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; }; };
 W.series = s => String(s).split(/[\s,;]+/).filter(x => x !== '').map(Number).filter(isFinite);
 W.mean = a => a.reduce((s, x) => s + x, 0) / a.length;

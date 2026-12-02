@@ -39,11 +39,11 @@ W.makeChart = (cv, get, onHover, opt = {}) => { let hover = null, prog = 1, raf 
   c.save(); c.beginPath(); c.rect(0, 0, w * prog, h); c.clip();
   c.setLineDash([2, 5]); c.strokeStyle = 'rgba(159,178,196,.45)'; c.beginPath(); c.moveTo(0, Y(base)); c.lineTo(w, Y(base)); c.stroke(); c.setLineDash([]);
   const path = () => { c.beginPath(); c.moveTo(X(0), Y(s[0])); for (let i = 1; i < n; i++) { const xm = (X(i - 1) + X(i)) / 2; c.bezierCurveTo(xm, Y(s[i - 1]), xm, Y(s[i]), X(i), Y(s[i])); } };
-  path(); c.lineTo(X(n - 1), h); c.lineTo(X(0), h); c.closePath(); const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, up ? 'rgba(0,216,255,.32)' : 'rgba(255,77,109,.30)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fill();
-  path(); c.strokeStyle = col; c.lineWidth = 2.4; c.lineJoin = 'round'; c.shadowColor = col; c.shadowBlur = 14; c.stroke(); c.shadowBlur = 0; c.restore();
+  path(); c.lineTo(X(n - 1), h); c.lineTo(X(0), h); c.closePath(); const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, up ? 'rgba(0,200,240,.28)' : 'rgba(255,59,78,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fill();
+  path(); c.strokeStyle = col; c.lineWidth = 2.2; c.lineJoin = 'round'; c.lineCap = 'round'; if (!up) { c.shadowColor = 'rgba(255,59,78,.7)'; c.shadowBlur = 7; } c.stroke(); c.shadowBlur = 0; c.restore();
   const hi = hover == null ? n - 1 : Math.max(0, Math.min(n - 1, Math.round((hover - pad.l) / (w - pad.l - pad.r) * (n - 1))));
   if (hover != null) { c.strokeStyle = 'rgba(223,255,255,.45)'; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(hi), 0); c.lineTo(X(hi), h); c.stroke(); c.setLineDash([]); }
-  if (prog >= 1) { const px = X(hi), py = Y(s[hi]); c.beginPath(); c.arc(px, py, hover == null ? 9 : 5.5, 0, 7); c.fillStyle = hover == null ? (up ? 'rgba(0,216,255,.22)' : 'rgba(255,77,109,.22)') : 'transparent'; c.fill(); c.beginPath(); c.arc(px, py, 4.5, 0, 7); c.fillStyle = C.core; c.shadowColor = col; c.shadowBlur = 14; c.fill(); c.shadowBlur = 0; }
+  if (prog >= 1) { const px = X(hi), py = Y(s[hi]); c.beginPath(); c.arc(px, py, hover == null ? 9 : 5.5, 0, 7); c.fillStyle = hover == null ? (up ? 'rgba(0,200,240,.18)' : 'rgba(255,59,78,.18)') : 'transparent'; c.fill(); c.beginPath(); c.arc(px, py, 4.2, 0, 7); c.fillStyle = '#fff'; if (!up) { c.shadowColor = 'rgba(255,59,78,.7)'; c.shadowBlur = 7; } c.fill(); c.shadowBlur = 0; }
   onHover && onHover(hover == null ? null : hi, data); };
  const anim = () => { prog = 0; const t0 = performance.now(); cancelAnimationFrame(raf); const f = now => { prog = Math.min(1, (now - t0) / 650); prog = 1 - Math.pow(1 - prog, 3); draw(); if (prog < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
  const mv = e => { const r = cv.getBoundingClientRect(); hover = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; draw(); }, lv = () => { hover = null; draw(); };
@@ -52,8 +52,9 @@ W.makeChart = (cv, get, onHover, opt = {}) => { let hover = null, prog = 1, raf 
 /* ---- dashboard: Arthur's Moatfolio value ---- */
 let dashRange = '1D', dashChart, scrubbing = false;
 function dashHeader(idx, d) { const ps = W.universe(), {s, base} = d || {s: [], base: 1}; const v = idx == null ? s[s.length - 1] : s[idx], ch = v - base, p = ch / base, up = ch >= 0;
- $('dashNum').textContent = money(v, 2); const pl = $('dashPill'); pl.className = 'pill ' + (up ? 'up' : 'dn'); pl.textContent = pillHtml(ch, p); $('dashSub').textContent = idx == null ? `${dashRange === '1D' ? o('Today', 'Hoy') : dashRange}` : o('Scrubbing', 'Explorando'); }
-W.renderDash = () => { const cv = $('dashChart'); if (!cv) return; $('dashLabelTxt').textContent = o(`${A()}'s ${window.BRAND.name} value`, `Valor de ${window.BRAND.name} de ${A()}`);
+ $('dashNum').textContent = money(v, 2); const pl = $('dashPill'); if (pl) { pl.className = 'pill ' + (up ? 'up' : 'dn'); pl.textContent = pillHtml(ch, p); } const sub = $('dashSub'); if (sub) sub.textContent = idx == null ? `${dashRange === '1D' ? o('Today', 'Hoy') : dashRange}` : o('Scrubbing', 'Explorando');
+ document.body.classList.toggle('up-day', up); document.body.classList.toggle('dn-day', !up); W.renderBuyPower && W.renderBuyPower(); }
+W.renderDash = () => { const cv = $('dashChart'); if (!cv) return; $('dashLabelTxt').textContent = o(`${A()}'s ${window.BRAND.name} value`, `Valor de ${window.BRAND.name} de ${A()}`); W.renderBuyPower && W.renderBuyPower(); W.renderHomeNews && W.renderHomeNews();
  document.querySelectorAll('#ranges button').forEach(b => b.classList.toggle('on', b.dataset.r === dashRange));
  if (!dashChart) dashChart = W.makeChart(cv, () => W.portSeries(W.universe(), dashRange), (i, d) => { scrubbing = i != null; dashHeader(i, d); }); dashChart.animate(); };
 /* ---- status bar + ticking ---- */
@@ -79,10 +80,20 @@ function nextEvent() { if (W.livePaused) return; const ps = W.universe(), e = W.
  W.renderCam && W.renderCam(); W.renderThrone && !busy('throneBox') && W.renderThrone(); W.renderCouncil && !busy('council') && W.renderCouncil();
  W.toast(o(`${window.BRAND.owl.en} spotted: ${pick[1]} · ${p.ticker}`, `${window.BRAND.owl.es} detectó: ${pick[2]} · ${p.ticker}`)); }
 function busy(id) { const a = document.activeElement, el = $(id); return !!(a && el && el.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)); }
-W.renderCam = () => { const box = $('camStrip'); if (!box) return; const e = W.et(), ps = W.universe(), ses = W.nwSession || (e.ses === 'closed' ? 'post' : e.ses), sn = {pre: o('Pre-market', 'Premercado'), mkt: o('Market hours', 'Horario de mercado'), post: o('After hours', 'Después del cierre')}[ses];
+W.renderCam = () => { W.renderHomeNews && W.renderHomeNews(); const box = $('camStrip'); if (!box) return; const e = W.et(), ps = W.universe(), ses = W.nwSession || (e.ses === 'closed' ? 'post' : e.ses), sn = {pre: o('Pre-market', 'Premercado'), mkt: o('Market hours', 'Horario de mercado'), post: o('After hours', 'Después del cierre')}[ses];
  const lv = evts.filter(x => x.ses === ses).slice(0, 2).map(x => ({p: {ticker: x.tk}, s: x.s, m: x.m, live: 1})), al = lv.concat(W.alerts(ps, ses).filter(a => a.s !== 0).slice(0, 4 - lv.length));
  const S3 = [['pre', o('Pre-market', 'Premercado')], ['mkt', o('Market', 'Mercado')], ['post', o('After hours', 'Cierre')]];
  box.innerHTML = `<div class="cam-h watch"><span class="wdot"><i class="live"></i></span><span class="wt"><b>${o(`${window.BRAND.owl.en} is watching`, `${window.BRAND.owl.es} está vigilando`)}</b><span class="muted small">${o('Example news for Arthur\'s stocks', 'Noticias de ejemplo de las acciones de Arturo')}</span></span><span class="sess3">${S3.map(x => `<span class="${x[0] === ses ? 'on' : ''}">${x[1]}</span>`).join('')}</span></div>${al.map(a => `<div class="al ${a.s > 0 ? 'up' : a.s < 0 ? 'dn' : ''}"><span class="g">${a.s > 0 ? '▲' : a.s < 0 ? '▼' : '●'}</span><span class="atx"><b>${esc(a.p.ticker)}</b> ${L(a.m)}</span><span class="tt">${a.live ? 'Live' : sn}</span></div>`).join('') || `<div class="al"><span class="g">●</span><span class="atx">${o('All quiet. Nothing needs action.', 'Todo tranquilo. Nada requiere acción.')}</span></div>`}`; };
+
+W.renderBuyPower = () => { const bp = $('buyPower'); if (!bp) return; const cash = (W.paper && W.paper.state) ? W.paper.state().cash : 10000;
+  bp.innerHTML = `<button type="button" class="bp-btn" data-go="#practice"><span>${o('Buying power', 'Poder de compra')}</span><b>${money(cash, 2)}</b></button><span class="tag-ex">${o('SIMULATED', 'SIMULADO')}</span>`; };
+W.renderHomeNews = () => { const box = $('homeNews'); if (!box) return; const e = W.et(), ps = W.universe(), ses = W.nwSession || (e.ses === 'closed' ? 'post' : e.ses);
+  const sn = {pre: o('Pre-market', 'Premercado'), mkt: o('Market hours', 'Mercado'), post: o('After hours', 'Cierre')}[ses];
+  const items = (W.alerts ? W.alerts(ps, ses) : []).filter(a => a.s !== 0).slice(0, 5);
+  box.innerHTML = `<div class="side-head"><h3>${o('News', 'Noticias')}</h3><a href="#watch" class="link" data-go="#watch">${o('See all', 'Ver todo')}</a></div>` +
+    (items.length ? items.map(a => `<button type="button" class="nrow ${a.s > 0 ? 'up' : 'dn'}" data-open="${esc(a.p.ticker)}"><span class="g">${a.s > 0 ? '▲' : '▼'}</span><span class="atx"><b>${esc(a.p.ticker)}</b> ${W.L(a.m)}</span><span class="tt">${sn}</span></button>`).join('') :
+      `<p class="empty-p">${o('All quiet. Nothing needs action.', 'Todo tranquilo. Nada requiere acción.')}</p>`); };
+
 W.initLive = () => { status(); $('ranges').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dashRange = b.dataset.r; scrubbing = false; W.renderDash(); dashHeader(null, W.portSeries(W.universe(), dashRange)); });
  W.renderDash(); setInterval(tick, 1500); setInterval(() => { if (!W.livePaused) { W.renderThrone && !busy('throneBox') && W.renderThrone(); W.renderCouncil && !busy('council') && !document.querySelector('.sheet:not([hidden])') && W.renderCouncil(); } }, 7000); setTimeout(nextEvent, 7000); setInterval(nextEvent, 26000); setInterval(status, 20000); };
 W.setLive = on => { W.livePaused = !on; status(); };

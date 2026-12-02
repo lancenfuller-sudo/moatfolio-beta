@@ -61,30 +61,44 @@ function open(t) { T = Object.assign({view: 'ticket'}, t); const sh = $('tsheet'
 function close() { const sh = $('tsheet'); sh.classList.remove('in'); if (!($('sheet') && !$('sheet').hidden)) document.body.classList.remove('sheet-open'); setTimeout(() => { sh.hidden = true; $('tsheetPanel').innerHTML = ''; T = {view: null}; }, 240); W.renderPractice && W.renderPractice(); }
 const bar = (title, back) => `<div class="sheet-bar"><button class="icon-btn" data-tclose aria-label="${esc(o('Close', 'Cerrar'))}">${back ? '←' : '✕'}</button><b>${title}</b><span class="tag-ex pm-tag">${o('PRACTICE', 'PRÁCTICA')}</span></div>`;
 const lvName = n => n >= 2 ? o('Level 2', 'Nivel 2') : n === 1 ? o('Level 1', 'Nivel 1') : o('Locked', 'Bloqueado');
-function render() { const p = $('tsheetPanel'); if (!p || !T.view) return; ({ticket: stockTicket, review: review, done: done, opts: optsPage, quiz: quiz}[T.view] || (() => {}))(p); }
+function render() { const p = $('tsheetPanel'); if (!p || !T.view) return; ({ticket: stockTicket, choose: choose, review: review, done: done, opts: optsPage, quiz: quiz}[T.view] || (() => {}))(p); }
 /* ---------- stock trade block (inserted into the stock detail page) ---------- */
-W.tradeBlock = c => { const h = held(c.ticker), p = S.pos[c.ticker], v = h * px(c), pl = p ? v - p.sh * p.avg : 0;
- return `<div class="trade-block"><div class="tb-pos">${h ? `<div><small>${o('Your practice position', 'Tu posición de práctica')}</small><b>${nf(h, h % 1 ? 3 : 0)} ${o('shares', 'acciones')} · ${money(v, 2)}</b></div><span class="pill sm ${pl >= 0 ? 'up' : 'dn'}">${pl >= 0 ? '▲' : '▼'} ${money(Math.abs(pl), 2)}</span>` : `<div><small>${o('Practice account', 'Cuenta de práctica')}</small><b>${money(S.cash, 2)} ${o('to practice with', 'para practicar')}</b></div>`}</div>
- <div class="tb-btns"><button class="btn primary" data-tr="buy:${esc(c.ticker)}" type="button">${o('Buy', 'Comprar')}</button><button class="btn ghost" data-tr="sell:${esc(c.ticker)}" type="button">${o('Sell', 'Vender')}</button><button class="btn ghost" data-tr="opts:${esc(c.ticker)}" type="button">${S.lvl ? '' : '🔒 '}${o('Options', 'Opciones')}</button></div>
- <p class="fine">${o('Practice mode: simulated trades, no real money.', 'Modo práctica: operaciones simuladas, sin dinero real.')}</p></div>`; };
+W.tradeBlock = c => '';
 /* ---------- stock order ticket ---------- */
+
 const estShares = () => { const c = lookup(T.tk), p = px(c); const a = +T.amt || 0; return T.unit === 'usd' ? a / (T.type === 'limit' && +T.limit ? Math.min(p, +T.limit) || p : p) : a; };
 function check() { const c = lookup(T.tk), p = px(c), sh = estShares(), buy = T.side === 'buy', ex = T.type === 'limit' ? (+T.limit || 0) : p; if (!(+T.amt > 0)) return o('Enter an amount.', 'Ingresa una cantidad.'); if (T.type === 'limit' && !(+T.limit > 0)) return o('Enter a limit price.', 'Ingresa un precio límite.');
  if (buy && sh * ex > S.cash + .005) return o(`Not enough practice cash. You have ${money(S.cash, 2)}.`, `No hay suficiente efectivo de práctica. Tienes ${money(S.cash, 2)}.`);
  if (!buy && sh > freeShares(T.tk) + 1e-9) return freeShares(T.tk) < held(T.tk) ? o(`${nf(held(T.tk) - freeShares(T.tk), 0)} shares are covering a call you sold.`, `${nf(held(T.tk) - freeShares(T.tk), 0)} acciones cubren un call que vendiste.`) : o(`You only hold ${nf(held(T.tk), 3)} shares.`, `Solo tienes ${nf(held(T.tk), 3)} acciones.`);
  if (sh < 1e-4) return o('Amount is too small.', 'La cantidad es muy pequeña.'); return ''; }
-function stockTicket(p) { const c = lookup(T.tk); if (!c) return close(); const price = px(c), buy = T.side === 'buy', sh = estShares(), ex = T.type === 'limit' && +T.limit ? +T.limit : price, err = T.err ? check() : '';
- p.innerHTML = `${bar(`${buy ? o('Buy', 'Comprar') : o('Sell', 'Vender')} ${esc(c.ticker)}`)}<div class="sheet-body tk-body">
+function stockTicket(p) { const c = lookup(T.tk); if (!c) return close(); const price = px(c), buy = T.side === 'buy', sh = estShares(), ex = T.type === 'limit' && +T.limit ? +T.limit : price, err = T.err ? check() : '', amt = T.amt ?? '';
+ const big = T.unit === 'usd' ? (amt === '' ? '$0' : money(+amt || 0, 2)) : (amt === '' ? '0' : nf(+amt || 0, +amt % 1 ? 4 : 0));
+ p.innerHTML = `${bar(`${buy ? o('Buy', 'Comprar') : o('Sell', 'Vender')} ${esc(c.ticker)}`)}<div class="sheet-body kp-body" id="kpBody">
  <div class="seg seg-2"><button data-tset="side:buy" class="${buy ? 'on' : ''}">${o('Buy', 'Comprar')}</button><button data-tset="side:sell" class="${!buy ? 'on' : ''}">${o('Sell', 'Vender')}</button></div>
- <div class="tk-px"><small>${cname(c)}</small><b id="tkPx">${money(price, 2)}</b></div>
- <div class="tk-row"><label>${o('Order type', 'Tipo de orden')}</label><div class="seg"><button data-tset="type:market" class="${T.type !== 'limit' ? 'on' : ''}">${o('Market', 'Mercado')}</button><button data-tset="type:limit" class="${T.type === 'limit' ? 'on' : ''}">${o('Limit', 'Límite')}</button></div></div>
- <div class="tk-row"><label>${buy ? o('Buy in', 'Comprar en') : o('Sell in', 'Vender en')}</label><div class="seg"><button data-tset="unit:sh" class="${T.unit !== 'usd' ? 'on' : ''}">${o('Shares', 'Acciones')}</button><button data-tset="unit:usd" class="${T.unit === 'usd' ? 'on' : ''}">${o('Dollars', 'Dólares')}</button></div></div>
- <div class="tk-row"><label for="tkAmt">${T.unit === 'usd' ? o('Amount ($)', 'Monto ($)') : o('Shares', 'Acciones')}</label><input id="tkAmt" inputmode="decimal" type="number" min="0" step="any" value="${T.amt ?? ''}" placeholder="0"></div>
- ${T.type === 'limit' ? `<div class="tk-row"><label for="tkLim">${o('Limit price', 'Precio límite')}</label><input id="tkLim" inputmode="decimal" type="number" min="0" step="0.01" value="${T.limit ?? r2(price)}"></div>` : ''}
- <div class="tk-est"><div><span>${o('Estimated shares', 'Acciones estimadas')}</span><b id="tkSh">${fs(sh)}</b></div><div><span>${o('Estimated price', 'Precio estimado')}</span><b>${money(ex, 2)}</b></div><div><span>${buy ? o('Estimated cost', 'Costo estimado') : o('Estimated proceeds', 'Ingreso estimado')}</span><b id="tkCost">${money(sh * ex, 2)}</b></div><div><span>${buy ? o('Practice cash available', 'Efectivo de práctica') : o('Shares you can sell', 'Acciones que puedes vender')}</span><b>${buy ? money(S.cash, 2) : nf(freeShares(T.tk), 3)}</b></div></div>
+ <div class="kp-px"><small>${cname(c)} · ${money(price, 2)}</small><div class="kp-amt" id="kpAmt">${big}</div><small class="muted">${T.unit === 'usd' ? o('Dollars', 'Dólares') : o('Shares', 'Acciones')}</small></div>
+ <div class="tk-row tight"><label>${o('Order type', 'Tipo de orden')}</label><div class="seg"><button data-tset="type:market" class="${T.type !== 'limit' ? 'on' : ''}">${o('Market', 'Mercado')}</button><button data-tset="type:limit" class="${T.type === 'limit' ? 'on' : ''}">${o('Limit', 'Límite')}</button></div></div>
+ <div class="tk-row tight"><label>${T.unit === 'usd' ? o('In dollars', 'En dólares') : o('In shares', 'En acciones')}</label><div class="seg"><button data-tset="unit:sh" class="${T.unit !== 'usd' ? 'on' : ''}">${o('Shares', 'Acciones')}</button><button data-tset="unit:usd" class="${T.unit === 'usd' ? 'on' : ''}">${o('Dollars', 'Dólares')}</button></div></div>
+ ${T.type === 'limit' ? `<div class="tk-row tight"><label for="tkLim">${o('Limit price', 'Precio límite')}</label><input id="tkLim" inputmode="decimal" type="number" min="0" step="0.01" value="${T.limit ?? r2(price)}"></div>` : ''}
+ <div class="tk-est compact"><div><span>${o('Estimated shares', 'Acciones estimadas')}</span><b id="tkSh">${fs(sh)}</b></div><div><span>${buy ? o('Estimated cost', 'Costo estimado') : o('Estimated proceeds', 'Ingreso estimado')}</span><b id="tkCost">${money(sh * ex, 2)}</b></div><div><span>${buy ? o('Buying power', 'Poder de compra') : o('Shares you can sell', 'Acciones que puedes vender')}</span><b>${buy ? money(S.cash, 2) : nf(freeShares(T.tk), 3)}</b></div></div>
  <p class="tk-err" id="tkErr" role="alert">${esc(err)}</p>
- <button class="btn primary wide" data-tact="review" type="button">${o('Review order', 'Revisar orden')}</button>
- <p class="fine center">${o('Practice mode: simulated trades, no real money. Not a recommendation.', 'Modo práctica: operaciones simuladas, sin dinero real. No es una recomendación.')}</p></div>`; }
+ <div class="keypad" id="keypad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k => `<button type="button" class="kp" data-key="${k === '⌫' ? 'bk' : k}">${k}</button>`).join('')}</div>
+ <button class="btn primary wide" data-tact="review" type="button">${o('Review', 'Revisar')}</button>
+ <p class="kp-swipe muted">${o('Or swipe up to review', 'O desliza hacia arriba para revisar')}</p>
+ <p class="fine center">${o('Practice mode: simulated trades, no real money. Not a recommendation. No fees in practice mode.', 'Modo práctica: operaciones simuladas, sin dinero real. No es una recomendación. Sin comisiones en modo práctica.')}</p></div>`;
+ bindSwipe(); }
+function bindSwipe() { const el = $('kpBody'); if (!el || el.dataset.sw) return; el.dataset.sw = '1'; let y0 = 0;
+  el.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, {passive: true});
+  el.addEventListener('touchend', e => { const dy = y0 - e.changedTouches[0].clientY; if (dy > 72) { const b = document.querySelector('#tsheet [data-tact=review]'); b && b.click(); } }, {passive: true}); }
+
+function choose(p) { const c = lookup(T.tk); if (!c) return close(); const h = held(c.ticker), v = h * px(c);
+ p.innerHTML = `${bar(o('Trade', 'Operar') + ' ' + esc(c.ticker))}<div class="sheet-body tk-body">
+  <div class="tk-px"><small>${cname(c)}</small><b>${money(px(c), 2)}</b></div>
+  ${h ? `<p class="muted">${o('Your practice position', 'Tu posición de práctica')}: ${nf(h, h % 1 ? 3 : 0)} ${o('shares', 'acciones')} · ${money(v, 2)}</p>` : `<p class="muted">${o('Buying power', 'Poder de compra')}: ${money(S.cash, 2)} · ${o('simulated', 'simulado')}</p>`}
+  <button class="btn primary wide" data-tr="buy:${esc(c.ticker)}" type="button">${o('Buy', 'Comprar')}</button>
+  <button class="btn ghost wide" data-tr="sell:${esc(c.ticker)}" type="button">${o('Sell', 'Vender')}</button>
+  <button class="btn ghost wide" data-tr="opts:${esc(c.ticker)}" type="button">${S.lvl ? '' : '🔒 '}${o('Options', 'Opciones')}</button>
+  <p class="fine center">${o('Practice mode: simulated trades, no real money. Not a recommendation.', 'Modo práctica: operaciones simuladas, sin dinero real. No es una recomendación.')}</p></div>`; }
+
 function review(p) { const rv = T.rv; p.innerHTML = `${bar(esc(rv.title), 1)}<div class="sheet-body tk-body"><div class="rv-card">${rv.rows.map(r => `<div class="rv-row${r[2] ? ' hl' : ''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${rv.note ? `<p class="fine">${rv.note}</p>` : ''}<p class="tk-err" id="tkErr" role="alert">${esc(T.msg || '')}</p>
  <button class="btn primary wide" data-tact="submit" type="button">${o('Submit practice order', 'Enviar orden de práctica')}</button><button class="btn ghost wide" data-tact="edit" type="button">${o('Edit', 'Editar')}</button>
  <p class="fine center">${o('Practice mode: simulated trades, no real money.', 'Modo práctica: operaciones simuladas, sin dinero real.')}</p></div>`; }
@@ -200,11 +214,16 @@ W.renderLiveWait = () => { const b = $('liveWait'); if (!b) return; b.innerHTML 
 /* ---------- events ---------- */
 function startTicket(side, tk) { open({view: 'ticket', tk, side, type: 'market', unit: 'sh', amt: '', limit: ''}); }
 document.addEventListener('click', e => { const t = e.target;
- const tr = t.closest('[data-tr]'); if (tr) { const [k, tk] = tr.dataset.tr.split(':'); if (k === 'buy' || k === 'sell') { startTicket(k, tk); } else { open({view: S.lvl ? 'opts' : 'opts', tk}); } return; }
+ const tr = t.closest('[data-tr]'); if (tr) { const [k, tk] = tr.dataset.tr.split(':'); if (k === 'choose') { open({view: 'choose', tk}); } else if (k === 'buy' || k === 'sell') { startTicket(k, tk); } else { open({view: 'opts', tk}); } return; }
+ const kk = t.closest('[data-key]'); if (kk) { const k = kk.dataset.key; let a = String(T.amt ?? '');
+  if (k === 'bk') a = a.slice(0, -1); else if (k === '.' ) { if (!a.includes('.')) a = (a || '0') + '.'; } else { if (a === '0') a = k; else a += k; }
+  T.amt = a; T.err = 0; const c = lookup(T.tk), sh = estShares(), ex = T.type === 'limit' && +T.limit ? +T.limit : px(c);
+  const amtEl = $('kpAmt'); if (amtEl) amtEl.textContent = T.unit === 'usd' ? (a === '' ? '$0' : money(+a || 0, 2)) : (a === '' ? '0' : nf(+a || 0, +a % 1 ? 4 : 0));
+  if ($('tkSh')) $('tkSh').textContent = fs(sh); if ($('tkCost')) $('tkCost').textContent = money(sh * ex, 2); if ($('tkErr')) $('tkErr').textContent = ''; return; }
  if (t.closest('[data-tclose]') || (t.classList.contains('sheet-bg') && t.parentElement.id === 'tsheet')) { e.stopPropagation(); return close(); }
  const ts = t.closest('[data-tset]'); if (ts) { const [k, v] = ts.dataset.tset.split(':'); const a = $('tkAmt'); if (a) T.amt = a.value; const l = $('tkLim'); if (l) T.limit = l.value; T[k] = v; if (k === 'type' && v === 'limit' && !T.limit) T.limit = r2(px(lookup(T.tk))); T.err = 0; render(); return; }
  const ta = t.closest('[data-tact]'); if (ta) { const k = ta.dataset.tact;
-  if (k === 'review') { T.amt = $('tkAmt').value; if ($('tkLim')) T.limit = $('tkLim').value; const er = check(); if (er) { T.err = 1; $('tkErr').textContent = er; return; } T.rv = reviewStock(); T.view = 'review'; T.kind = 'stock'; render(); }
+  if (k === 'review') { if ($('tkAmt')) T.amt = $('tkAmt').value; if ($('tkLim')) T.limit = $('tkLim').value; const er = check(); if (er) { T.err = 1; $('tkErr').textContent = er; return; } T.rv = reviewStock(); T.view = 'review'; T.kind = 'stock'; render(); }
   else if (k === 'edit') { T.view = T.kind === 'stock' ? 'ticket' : 'opts'; render(); }
   else if (k === 'submit') { if (T.kind === 'stock') { const er = check(); if (er) { T.msg = er; render(); return; } T.done = fillStock(); } else { const leg = T.rv.opt, buy = leg.qty > 0, cash = -leg.qty * MULT * leg.prem; if (S.cash + cash < -.005) { T.msg = o('Not enough practice cash.', 'No hay suficiente efectivo de práctica.'); render(); return; } if (!buy && leg.cp === 'C' && freeShares(leg.tk) < MULT) { T.msg = o('Practice mode only allows covered calls: you need 100 free shares.', 'El modo práctica solo permite covered calls: necesitas 100 acciones libres.'); render(); return; } applyOpt(leg); log(o(`${buy ? 'Bought' : 'Sold'} 1 ${optName(leg)} at ${money(leg.prem, 2)} (practice)`, `${buy ? 'Compraste' : 'Vendiste'} 1 ${optName(leg)} a ${money(leg.prem, 2)} (práctica)`)); save(); T.done = {title: o('Practice order filled (simulated)', 'Orden de práctica ejecutada (simulada)'), sub: `${buy ? o('Bought', 'Compraste') : o('Sold', 'Vendiste')} 1 ${optName(leg)}`, rows: [[buy ? o('Cost', 'Costo') : o('Premium received', 'Prima recibida'), money(Math.abs(cash), 2)], [o('Practice cash now', 'Efectivo de práctica ahora'), money(S.cash, 2)]]}; } T.msg = ''; T.view = 'done'; render(); }
   else if (k === 'acct') { close(); setTimeout(() => W.gotoId('practice'), 280); }
@@ -228,7 +247,7 @@ document.addEventListener('input', e => { if (e.target.id === 'tkAmt' || e.targe
 document.addEventListener('click', e => { if (e.target.closest('.lang button')) setTimeout(() => { W.renderPractice(); W.renderLiveWait(); if (T.view) render(); }, 80); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && T.view) close(); });
 setInterval(() => { processPending(); if (T.view === 'ticket' && $('tkPx')) $('tkPx').textContent = money(px(lookup(T.tk)), 2); if (T.view === 'opts' && S.lvl && $('chain') && !$('tsheet').hidden && !(document.activeElement && /INPUT/.test(document.activeElement.tagName))) { const c = lookup(T.tk), O = T.o, S0 = px(c); $('opPx').textContent = money(S0, 2); $('chain').innerHTML = chainHtml(strikes(S0, dteOf(O.exp)).map(k => quote(c, O.cp, k, O.exp)), S0, O); } if (!document.hidden && $('practice') && $('practice').classList.contains('p-on') && document.body.dataset.vw === 'throne') W.renderPractice(); }, 3000);
-const rr = W.renderAll; W.renderAll = () => { rr && rr(); W.renderPractice(); W.renderLiveWait(); };
+const rr = W.renderAll; W.renderAll = () => { rr && rr(); W.renderPractice(); W.renderLiveWait(); W.renderBuyPower && W.renderBuyPower(); W.refreshViews && W.refreshViews(); };
 W.paper = {state: () => S, open, startTicket, totals};
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { W.renderPractice(); W.renderLiveWait(); }); else setTimeout(() => { W.renderPractice(); W.renderLiveWait(); }, 0);
 })();

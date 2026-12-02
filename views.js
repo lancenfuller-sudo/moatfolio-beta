@@ -78,7 +78,9 @@ function menus() {
   [I.flask, o("Merlin's Lab", 'El Laboratorio de Merlín'), o('Risk, backtests and balance tools', 'Riesgo, backtests y herramientas de equilibrio'), 'data-go="#riskLab"'],
   [I.code, o("The Knight's Code", 'El Código del Caballero'), o('Your own written rules', 'Tus propias reglas escritas'), 'data-go="#kcode"'],
   [I.card, o('Templar card idea', 'Idea de tarjeta Templar'), o('A concept only, not an offer', 'Solo un concepto, no una oferta'), 'data-go="#templar"']].map(r => row(...r)).join('')}</div>`;
+ const tt = (W.paper && W.paper.totals) ? W.paper.totals() : {cash: 10000, total: 10000};
  $('acctMenu').innerHTML = `<div class="acct-head"><span class="acct-ic">${ic(I.crown)}</span><div><h2>${esc(o('King Arthur', 'Rey Arturo'))}</h2><small>${esc(o('Example user · all numbers are made up', 'Usuario de ejemplo · todos los números son inventados'))}</small></div></div>
+ <button type="button" class="acct-bal" data-go="#practice"><span class="muted">${esc(o('Practice account', 'Cuenta de práctica'))} · ${esc(o('simulated', 'simulado'))}</span><b>${W.money(tt.total, 2)}</b><span class="bp-line">${esc(o('Buying power', 'Poder de compra'))} <b>${W.money(tt.cash, 2)}</b></span></button>
  <div class="mlist">${[
   [I.crown, o('Throne room', 'Sala del trono'), o('Goal, holdings and decisions', 'Meta, posiciones y decisiones'), 'data-go="#throne"'],
   [I.trade, o('Practice account', 'Cuenta de práctica'), o('Simulated trades and options. No real money', 'Operaciones y opciones simuladas. Sin dinero real'), 'data-go="#practice"'],
