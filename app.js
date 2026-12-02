@@ -13,7 +13,7 @@ function applyI18n() { document.documentElement.lang = W.lang === 'es' ? 'es' : 
  $('copy').textContent = t('d.copy', {y: new Date().getFullYear()}); $('currency').value = W.cur;
  document.title = t('meta.title'); const mt = (sel, v) => { const m = document.querySelector(sel); if (m) m.setAttribute('content', v); };
  mt('meta[name=description]', t('meta.desc')); mt('meta[property="og:title"]', t('meta.ogTitle')); mt('meta[property="og:description"]', t('meta.ogDesc'));
- document.querySelectorAll('[data-wordmark]').forEach(e => e.innerHTML = `${BRAND.wordmark[0]}<span class="dot">${BRAND.wordmark[1]}</span>`);
+ document.querySelectorAll('[data-wordmark]').forEach(e => e.innerHTML = `<span class="wm-c">${BRAND.wordmark[0]}</span>${BRAND.wordmark[1]}<span class="wm-c wm-ai">${BRAND.wordmark[2] || ''}</span>`);
  document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND.name); document.querySelectorAll('a.brand').forEach(e => e.setAttribute('aria-label', BRAND.name));
  document.querySelectorAll('img[alt*="{"]').forEach(e => { e.dataset.alt = e.dataset.alt || e.alt; e.alt = W.tok(e.dataset.alt); }); }
 /* ---------- The Watchtower (illustrative, seeded) ---------- */
@@ -54,7 +54,7 @@ function renderChips() { $('chips').innerHTML = t('chips').map(c => `<button typ
 /* ---------- Background light trails ---------- */
 function trails() { const cv = $('trails'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = cv.getContext('2d'); let w, h; const rs = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; }; rs(); addEventListener('resize', rs);
  const T = Array.from({length: 7}, (_, i) => ({y: Math.random(), x: Math.random(), v: .0008 + Math.random() * .0016, d: i % 2 ? 1 : -1, l: 120 + Math.random() * 220}));
- (function f() { c.clearRect(0, 0, w, h); T.forEach(p => { p.x += p.v * p.d; if (p.x > 1.2) p.x = -.2; if (p.x < -.2) p.x = 1.2; const x = p.x * w, y = (.55 + p.y * .45) * h, g = c.createLinearGradient(x - p.l * p.d, y, x, y); g.addColorStop(0, 'rgba(0,216,255,0)'); g.addColorStop(1, 'rgba(191,246,255,.75)'); c.strokeStyle = g; c.lineWidth = 1.4; c.shadowColor = '#00D8FF'; c.shadowBlur = 10; c.beginPath(); c.moveTo(x - p.l * p.d, y); c.lineTo(x, y); c.stroke(); }); requestAnimationFrame(f); })(); }
+ (function f() { c.clearRect(0, 0, w, h); T.forEach(p => { p.x += p.v * p.d; if (p.x > 1.2) p.x = -.2; if (p.x < -.2) p.x = 1.2; const x = p.x * w, y = (.55 + p.y * .45) * h, g = c.createLinearGradient(x - p.l * p.d, y, x, y); g.addColorStop(0, 'rgba(0,153,214,0)'); g.addColorStop(1, 'rgba(191,246,255,.75)'); c.strokeStyle = g; c.lineWidth = 1.4; c.shadowColor = '#0099D6'; c.shadowBlur = 10; c.beginPath(); c.moveTo(x - p.l * p.d, y); c.lineTo(x, y); c.stroke(); }); requestAnimationFrame(f); })(); }
 /* ---------- Observers ---------- */
 function observe() { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08}); document.querySelectorAll('.reveal').forEach(e => io.observe(e));
  const map = {home: 'home', throne: 'home', dash: 'home', avalon: 'income', squire: 'owl', watch: 'watch', why: 'home', compare: 'home', five: 'five', income: 'income', lab: 'lab', library: 'lab', owl: 'owl', family: 'owl'};

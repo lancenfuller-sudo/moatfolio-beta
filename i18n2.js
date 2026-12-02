@@ -7,7 +7,7 @@ Object.assign(window.MOAT_I18N.en, {
  'lab.cardsH':'Formula cards · Value, risk, portfolio, alternatives',
  'adv.sum':'Advanced inputs for the Camelot Score (optional)','adv.note':'Leave blank to use clearly labeled example assumptions (shown as “assumed” in the breakdown).',
  'adv.eps':'EPS (per share)','adv.bvps':'Book value per share','adv.fcfps':'Free cash flow per share','adv.g':'Growth, next 10 yrs (%)','adv.wacc':'Cost of capital, WACC (%)','adv.ic':'Interest coverage (×)','adv.estab':'Earnings stability (1–5)','adv.beta':'Beta','adv.vol':'Volatility (% a year)','adv.mu':'Expected return (% a year)',
- 'd.4':'<b>{arthur} is an example user</b>, a role label and not a real person. All of {arthur}\'s data, prices, news and alerts are example or simulated data (“Simulated live data (beta)”). This beta does not fetch real market quotes, does not hold money and does not place trades.'
+ 'd.4':'{arthur} is an example user, a role label and not a real person. All of {arthur}\'s data, prices, news and alerts are example or simulated data (“Simulated live data (beta)”). This beta does not fetch real market quotes, does not hold money and does not place trades.'
 });
 Object.assign(window.MOAT_I18N.es, {
  'nav.throne':'Trono del Rey','hero.cta3':'Entrar al Trono del Rey','hero.tour':'Hacer el tour',
@@ -17,7 +17,7 @@ Object.assign(window.MOAT_I18N.es, {
  'lab.cardsH':'Tarjetas de fórmulas · Valor, riesgo, portafolio, alternativos',
  'adv.sum':'Datos avanzados para el Puntaje Camelot (opcional)','adv.note':'Déjalos en blanco para usar supuestos de ejemplo claramente indicados (aparecen como “supuesto” en el desglose).',
  'adv.eps':'UPA (por acción)','adv.bvps':'Valor en libros por acción','adv.fcfps':'Flujo de caja libre por acción','adv.g':'Crecimiento, próximos 10 años (%)','adv.wacc':'Costo de capital, WACC (%)','adv.ic':'Cobertura de intereses (×)','adv.estab':'Estabilidad de utilidades (1–5)','adv.beta':'Beta','adv.vol':'Volatilidad (% anual)','adv.mu':'Rendimiento esperado (% anual)',
- 'd.4':'<b>{arthur} es un usuario de ejemplo</b>, una etiqueta de rol y no una persona real. Todos los datos, precios, noticias y alertas de {arthur} son datos de ejemplo o simulados (“Datos en vivo simulados (beta)”). Esta beta no obtiene cotizaciones reales, no custodia dinero ni ejecuta operaciones.'
+ 'd.4':'{arthur} es un usuario de ejemplo, una etiqueta de rol y no una persona real. Todos los datos, precios, noticias y alertas de {arthur} son datos de ejemplo o simulados (“Datos en vivo simulados (beta)”). Esta beta no obtiene cotizaciones reales, no custodia dinero ni ejecuta operaciones.'
 });
 
 Object.assign(window.MOAT_I18N.en, {
@@ -42,3 +42,6 @@ Object.assign(window.MOAT_I18N.es, {'nav2.home':'Inicio','nav2.five':'Mesa Redon
 
 Object.assign(window.MOAT_I18N.en, {'pm.badge':'Practice mode: simulated trades, no real money','foot.broker':'Real-money trading will be offered only through a registered broker-dealer partner. Options involve risk and are not suitable for all investors.'});
 Object.assign(window.MOAT_I18N.es, {'pm.badge':'Modo práctica: operaciones simuladas, sin dinero real','foot.broker':'El trading con dinero real se ofrecerá solo a través de un socio corredor-distribuidor registrado. Las opciones implican riesgo y no son adecuadas para todos los inversores.'});
+
+Object.assign(window.MOAT_I18N.en, {'foot.na':'Not affiliated with Berkshire Hathaway, CFA Institute or CAIA Association. Arthur and Merlin are educational AI demos that run on an example IPS only. Quantum Ridge Capital LLC is not yet a registered investment adviser (registration pending).'});
+Object.assign(window.MOAT_I18N.es, {'foot.na':'Sin afiliación con Berkshire Hathaway, CFA Institute ni CAIA Association. Arturo y Merlín son demostraciones educativas de IA que funcionan solo con un IPS de ejemplo. Quantum Ridge Capital LLC aún no es un asesor de inversiones registrado (registro pendiente).'});

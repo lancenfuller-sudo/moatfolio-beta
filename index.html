@@ -7,6 +7,7 @@
 <meta name="description" content="Moatfolio: bilingual (English/Spanish) value-investing education in the Graham, Buffett and Munger tradition. Pick 3 to 5 wonderful businesses, widen your moat and build a second income. A Quantum Ridge Capital LLC product, alongside Flow Fund. Example data; not affiliated with Berkshire Hathaway, Warren Buffett, Morningstar, Disney or Camelot.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://rsms.me/"><link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Michroma&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="assets/icon-64.png">
@@ -21,7 +22,7 @@
 <link rel="stylesheet" href="calm.css">
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true"><img src="assets/moatfolio-mark.svg" alt="" width="132" height="132"><div class="sp-word" data-wordmark>MOAT<span class="dot">FOLIO</span></div><div class="sp-tag" data-i18n-html="hero.h1"></div><div class="sp-bar"><i></i></div></div>
+<div class="splash" id="splash" aria-hidden="true"><img src="assets/moatfolio-mark.svg" alt="" width="132" height="132"><div class="sp-word" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></div><div class="sp-tag" data-i18n-html="hero.h1"></div><div class="sp-bar"><i></i></div></div>
 <div class="bg" aria-hidden="true">
   <div class="horizon"></div>
   <div class="grid-floor"><div class="grid-plane"></div></div>
@@ -32,7 +33,7 @@
 <header class="nav">
   <a class="brand" href="#home" aria-label="Moatfolio">
     <img class="logo-mark" src="assets/moatfolio-mark.svg" alt="" width="40" height="40">
-    <span class="wordmark" data-wordmark>MOAT<span class="dot">FOLIO</span></span>
+    <span class="wordmark" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></span>
     <span class="beta">BETA</span>
   </a>
   <nav class="links" aria-label="Main">
@@ -299,6 +300,9 @@
 </section>
 
 <!-- LIBRARY -->
+<section class="agent" id="ips"><div id="ipsBox"></div></section>
+<section class="agent" id="arthur"><div id="arthurBox"></div></section>
+<section class="agent" id="merlin"><div id="merlinBox"></div></section>
 <section class="practice" id="practice"><div id="practiceBox"></div></section>
 
 <section class="library" id="library">
@@ -378,13 +382,14 @@
 
 <footer class="footer">
   <div class="f-top">
-    <a class="brand" href="#home"><img class="logo-mark" src="assets/moatfolio-mark.svg" alt="" width="36" height="36"><span class="wordmark" data-wordmark>MOAT<span class="dot">FOLIO</span></span></a>
+    <a class="brand" href="#home"><img class="logo-mark" src="assets/moatfolio-mark.svg" alt="" width="36" height="36"><span class="wordmark" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></span></a>
     <p class="f-slogan" data-i18n-html="foot.slogan"></p>
     <span class="foot-dom" data-i18n="foot.domain"></span>
     <nav><a href="https://quantumridgecapital.com" target="_blank" rel="noopener">Quantum Ridge Capital</a><a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a><a href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener" data-i18n="foot.letters"></a></nav>
   </div>
   <div class="f-family"><span data-i18n="foot.family"></span> · <b>QRC</b> <i>/</i> <b>Flow Fund</b> <i>/</i> <b data-brand></b></div>
   <p class="f-broker" data-i18n="foot.broker"></p>
+  <p class="f-broker" data-i18n="foot.na"></p>
   <div class="disclaimer">
     <p class="qrc-disc" data-i18n="d.5"></p><p data-i18n-html="d.0"></p><p data-i18n-html="d.1"></p><p data-i18n-html="d.2"></p><p data-i18n="d.3"></p><p data-i18n="d.4"></p><p class="copy" id="copy"></p>
   </div>
@@ -421,6 +426,8 @@
 <script src="tour.js"></script>
 <script src="app.js"></script>
 <script src="trade.js"></script>
+<script src="legacy.js"></script>
+<script src="agents.js"></script>
 <script src="views.js"></script>
 </body>
 </html>

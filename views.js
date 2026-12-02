@@ -18,10 +18,10 @@ const I = {
 const P = (id, title, els) => ({id, title, els});
 const DEF = {
  home: {pages: [P('main', null, ['.castle-head', '#dash', '#homeCards', '#home'])]},
- five: {pages: [P('table', () => o('Candidates', 'Candidatos'), ['#five .five-layout', '#five .table-wrap']), P('council', () => o('Knights & Score', 'Caballeros y Puntaje'), ['#council']), P('method', () => o('How it works', 'Cómo funciona'), ['#five .method'])]},
- lab: {pages: [P('risk', () => o('Risk', 'Riesgo'), ['#riskLab']), P('backtest', () => o('Backtest', 'Backtest'), ['#backtest']), P('grail', () => o('Balance', 'Equilibrio'), ['#grail']), P('blackbelt', () => o('Black Belt', 'Cinturón Negro'), ['#blackbelt']), P('formulas', () => o('Formulas', 'Fórmulas'), ['#lab .cards-h', '#labTabs', '#labGrid', '#lab > .fine'])]},
+ five: {pages: [P('table', () => o('Candidates', 'Candidatos'), ['#five .five-layout', '#five .table-wrap']), P('council', () => o('Knights & Score', 'Caballeros y Puntaje'), ['#council']), P('method', () => o('How it works', 'Cómo funciona'), ['#five .method']), P('arthur', () => o('Ask Arthur', 'Pregunta a Arturo'), ['#arthur'])]},
+ lab: {pages: [P('merlin', () => o('Ask Merlin', 'Pregunta a Merlín'), ['#merlin']), P('risk', () => o('Risk', 'Riesgo'), ['#riskLab']), P('backtest', () => o('Backtest', 'Backtest'), ['#backtest']), P('grail', () => o('Balance', 'Equilibrio'), ['#grail']), P('blackbelt', () => o('Black Belt', 'Cinturón Negro'), ['#blackbelt']), P('formulas', () => o('Formulas', 'Fórmulas'), ['#lab .cards-h', '#labTabs', '#labGrid', '#lab > .fine'])]},
  owl: {pages: [P('news', () => o('News', 'Noticias'), ['#watch']), P('ask', () => o('Ask the owl', 'Pregunta al búho'), ['#owl'])]},
- throne: {pages: [P('menu', null, ['#acctMenu']), P('throne', null, ['#throne']), P('income', null, ['#income']), P('legacy', null, ['#avalon']), P('learn', null, ['#squire']), P('templar', null, ['#templar']), P('practice', null, ['#practice']), P('library', null, ['#library']), P('about', null, ['#why', '#compare', '#family'])]}
+ throne: {pages: [P('menu', null, ['#acctMenu']), P('throne', null, ['#throne']), P('income', null, ['#income']), P('legacy', null, ['#avalon']), P('learn', null, ['#squire']), P('templar', null, ['#templar']), P('practice', null, ['#practice']), P('ips', null, ['#ips']), P('library', null, ['#library']), P('about', null, ['#why', '#compare', '#family'])]}
 };
 const SEG = ['five', 'lab', 'owl'];           // views that show a segmented page switcher
 const cur = {home: 'main', five: 'table', lab: 'risk', owl: 'news', throne: 'menu'};
@@ -74,6 +74,8 @@ const row = (icon, title, sub, attr) => `<button type="button" class="mrow" ${at
 function menus() {
  $('homeCards').innerHTML = `<h3 class="list-h">${esc(o('Explore', 'Explorar'))}</h3><div class="mlist">${[
   [I.trade, o('Practice account', 'Cuenta de práctica'), o('Try buying and selling with $10,000 of pretend money', 'Practica comprar y vender con $10,000 de dinero ficticio'), 'data-go="#practice"'],
+  [I.crown, o('Ask Arthur', 'Pregunta a Arturo'), o('AI demo: drafts an example Moatfolio from the IPS', 'Demo de IA: redacta un Moatfolio de ejemplo desde el IPS'), 'data-go="#arthur"'],
+  [I.flask, o('Ask Merlin', 'Pregunta a Merlín'), o('AI demo: drift, rebalance plan, risk and reward', 'Demo de IA: desvío, plan de rebalanceo, riesgo y recompensa'), 'data-go="#merlin"'],
   [I.table, o('The Round Table', 'La Mesa Redonda'), o('Ten simple tests for any business', 'Diez pruebas simples para cualquier negocio'), 'data-go="#council"'],
   [I.flask, o("Merlin's Lab", 'El Laboratorio de Merlín'), o('Risk, backtests and balance tools', 'Riesgo, backtests y herramientas de equilibrio'), 'data-go="#riskLab"'],
   [I.code, o("The Knight's Code", 'El Código del Caballero'), o('Your own written rules', 'Tus propias reglas escritas'), 'data-go="#kcode"'],
@@ -86,14 +88,18 @@ function menus() {
   [I.trade, o('Practice account', 'Cuenta de práctica'), o('Simulated trades and options. No real money', 'Operaciones y opciones simuladas. Sin dinero real'), 'data-go="#practice"'],
   [I.coin, o('Treasury', 'Tesorería'), o('Your second-income plan', 'Tu plan de segundo ingreso'), 'data-go="#income"'],
   [I.tree, o("Arthur's Legacy & Tithe", 'Legado de Arturo y Diezmo'), o('Long-term plan and giving', 'Plan a largo plazo y generosidad'), 'data-go="#avalon"'],
+  [I.code, o('Investment Policy Statement (IPS)', 'Declaración de Política de Inversión (IPS)'), o("Arthur's example IPS · the Knight's Code", 'IPS de ejemplo de Arturo · el Código del Caballero'), 'data-go="#ips"'],
+  [I.crown, o('Ask Arthur', 'Pregunta a Arturo'), o('AI demo with advisor review (example)', 'Demo de IA con revisión de asesor (ejemplo)'), 'data-go="#arthur"'],
+  [I.flask, o('Ask Merlin', 'Pregunta a Merlín'), o('AI demo: rebalance and risk-reward', 'Demo de IA: rebalanceo y riesgo-recompensa'), 'data-go="#merlin"'],
   [I.code, o("The Knight's Code", 'El Código del Caballero'), o('Your written rules and pledge', 'Tus reglas escritas y juramento'), 'data-go="#kcode"'],
   [I.shield, o('Squire to Knight', 'De Escudero a Caballero'), o('Free lessons and Flow Fund Plus', 'Lecciones gratis y Flow Fund Plus'), 'data-go="#squire"'],
   [I.card, o('Templar card idea', 'Idea de tarjeta Templar'), o('Concept only. Join the waitlist', 'Solo concepto. Únete a la lista'), 'data-go="#templar"'],
   [I.book, o('Library', 'Biblioteca'), o('Ideas that last, for every age', 'Ideas que duran, para todas las edades'), 'data-go="#library"'],
   [I.info, o('About Moatfolio', 'Acerca de Moatfolio'), o('Why it exists, and Flow Fund', 'Por qué existe, y Flow Fund'), 'data-go="#why"']].map(r => row(...r)).join('')}</div>
  <div id="liveWait"></div>
+ <div id="agentWait"></div>
  <div class="mlist">${row(I.play, o('Replay the tutorial', 'Repetir el tutorial'), o('A two-minute walk-through', 'Un recorrido de dos minutos'), 'data-act="tour"')}${row(I.sun, o('Light or dark mode', 'Modo claro u oscuro'), o('Dark is the default', 'Oscuro es el predeterminado'), 'data-act="theme"')}${row(I.gear, o('Settings', 'Ajustes'), o('Language, currency, reset', 'Idioma, moneda, restablecer'), 'data-act="settings"')}</div>`;
- W.renderLiveWait && W.renderLiveWait();
+ W.renderLiveWait && W.renderLiveWait(); W.renderAgentWait && W.renderAgentWait($('agentWait')); W.refreshLegacy && W.refreshLegacy();
 }
 function refresh() { menus(); segs(); backLabels(); }
 /* ---- theme ---- */
