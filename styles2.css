@@ -164,3 +164,27 @@ input.fm-in{width:64px!important;padding:6px 2px!important;font-size:14px!import
 /* Owl Cam: Archimedes on watch */
 .cam-h.watch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid rgba(111,227,255,.12)}.owl-eye{position:relative;width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid #0099D6;box-shadow:0 0 18px rgba(0,153,214,.6),inset 0 0 14px rgba(0,153,214,.35);overflow:hidden;background:#001a24}.owl-eye img{border-radius:50%;width:44px;height:44px;object-fit:cover}.owl-eye .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#9df3ff,transparent);animation:scanl 2.4s linear infinite;opacity:.8}@keyframes scanl{from{top:-4px}to{top:100%}}
 .cam-h .wt{flex:1 1 220px}.cam-h .wt b{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#fff}.onw{display:inline-flex;gap:6px;align-items:center;font:800 10px Orbitron,sans-serif;letter-spacing:.16em;color:#4fe8ff;border:1px solid rgba(0,153,214,.45);border-radius:999px;padding:3px 9px;background:rgba(0,153,214,.08)}.sess3{display:flex;gap:6px}.sess3 span{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(111,227,255,.2);color:#7fa3ae}.sess3 span.on{color:#00141a;background:linear-gradient(180deg,#9df3ff,#0099D6);border-color:#6fe3ff;font-weight:700;box-shadow:0 0 14px rgba(0,153,214,.5)}
+
+/* Arthur's Camelot example note */
+.camelot-note{padding:14px 16px;margin:10px 0 14px;font-size:13px;line-height:1.5}
+.camelot-note:empty{display:none}
+.camelot-note .cn-flag{margin:0 0 10px;font-weight:700;color:var(--gain,#1FB3EC);font-size:12.5px;letter-spacing:.01em}
+.camelot-note .cn-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.camelot-note .cn-list li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.camelot-note .cn-list span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(31,179,236,.45);color:#1FB3EC;border-radius:99px;padding:1px 8px}
+.camelot-note .cn-list em{font-style:normal;color:#9fb0bd;margin-left:auto}
+.camelot-note .cn-why,.camelot-note .cn-fine{margin:0 0 8px;color:#c3d0da}
+.camelot-note .cn-fine{font-size:11.5px;color:#8da0ae;margin:0}
+.role-tag{font-style:normal;color:#1FB3EC;font-weight:700;font-size:.9em}
+
+.dash-exflag{margin:2px 0 6px;font-size:12px;font-weight:700;color:#1FB3EC;line-height:1.35;max-width:30em}
+
+.sc-wrap{margin:12px 0 10px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}.sc-h{margin:0 0 8px;font-size:12.5px}
+.sc-t{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:10.5px;text-align:center}
+.sc-t th{font-weight:700;color:#9fb0bd;font-size:10.5px}.sc-t th[scope=row]{text-align:left;color:#fff;font-size:11px;width:20%}.sc-t th[scope=row] small{display:block;color:#8da0ae;font-weight:400}
+.sc-t td{border-radius:8px;padding:6px 1px;line-height:1.15;font-weight:700;border:1px solid transparent;word-break:break-word}
+.sc-t td i{display:block;font-style:normal;font-size:11px}
+.sc-t td.p{background:rgba(31,179,236,.14);color:#1FB3EC;border-color:rgba(31,179,236,.35)}
+.sc-t td.w{background:rgba(255,196,60,.12);color:#FFC43C;border-color:rgba(255,196,60,.35)}
+.sc-t td.f{background:rgba(255,92,92,.12);color:#FF7A7A;border-color:rgba(255,92,92,.35)}
+.sc-leg{margin:8px 0;padding:0;list-style:none;display:grid;gap:2px;font-size:11.5px;color:#9fb0bd}.sc-leg b{color:#fff}

@@ -23,17 +23,17 @@ Object.assign(window.MOAT_I18N.es, {
 Object.assign(window.MOAT_I18N.en, {
 'five.add':'Tweak an example business','f.ticker':'Example business','five.score':'Re-score it','five.examples':'Reset Arthur\'s examples',
 'f.iv':'Example intrinsic value estimate',
-'five.sub':'Seven EXAMPLE businesses sit at the table, and Arthur\'s Moatfolio holds four of them. Tweak any example\'s numbers to see how the eight Excalibur checks change its <b>Moat Score</b> out of 100. Only five can join the example Moatfolio. <strong>That cap is on purpose.</strong> You cannot enter your own holdings or link accounts: the checklist is identical for every user and is general education, not a recommendation.',
+'five.sub':'Eleven EXAMPLE businesses sit at the table, and Arthur\'s Camelot (a hypothetical example) holds four of them: Lockheed Martin, Berkshire Hathaway Class B, Adobe and Johnson & Johnson. Prices and figures are rounded sample inputs. Tweak any example\'s numbers to see how the eight Excalibur checks change its <b>Moat Score</b> out of 100. Only five can join the example Moatfolio. <strong>That cap is on purpose.</strong> You cannot enter your own holdings or link accounts: the checklist is identical for every user and is general education, not a recommendation.',
 'five.fine':'Every number here is hypothetical example data you can tweak; nothing is fetched from a market or from your accounts. Examples are hypothetical.',
-'five.my':'Arthur\'s Round Table','dash.picks':'Arthur\'s Moatfolio',
+'five.my':'Arthur\'s Round Table','dash.picks':'Arthur\'s Camelot',
 'd.5':'Moatfolio is an educational tool from Quantum Ridge Capital LLC. It does not provide personalized investment advice. Examples are hypothetical.'
 });
 Object.assign(window.MOAT_I18N.es, {
 'five.add':'Ajusta un negocio de ejemplo','f.ticker':'Negocio de ejemplo','five.score':'Recalificar','five.examples':'Restablecer los ejemplos de Arturo',
 'f.iv':'Estimado de valor intrínseco de ejemplo',
-'five.sub':'Siete negocios de EJEMPLO se sientan a la mesa y el Moatfolio de Arturo tiene cuatro. Ajusta los números de cualquier ejemplo para ver cómo los ocho criterios Excalibur cambian su <b>Puntaje de Foso</b> sobre 100. Solo cinco pueden entrar al Moatfolio de ejemplo. <strong>Ese límite es a propósito.</strong> No puedes ingresar tus propias posiciones ni vincular cuentas: la lista es idéntica para todos y es educación general, no una recomendación.',
+'five.sub':'Once negocios de EJEMPLO se sientan a la mesa y el Camelot de Arturo (un ejemplo hipotético) tiene cuatro: Lockheed Martin, Berkshire Hathaway Clase B, Adobe y Johnson & Johnson. Los precios y cifras son datos de muestra redondeados. Ajusta los números de cualquier ejemplo para ver cómo los ocho criterios Excalibur cambian su <b>Puntaje de Foso</b> sobre 100. Solo cinco pueden entrar al Moatfolio de ejemplo. <strong>Ese límite es a propósito.</strong> No puedes ingresar tus propias posiciones ni vincular cuentas: la lista es idéntica para todos y es educación general, no una recomendación.',
 'five.fine':'Cada número aquí es un dato hipotético de ejemplo que puedes ajustar; nada se obtiene de un mercado ni de tus cuentas. Los ejemplos son hipotéticos.',
-'five.my':'La Mesa Redonda de Arturo','dash.picks':'El Moatfolio de Arturo',
+'five.my':'La Mesa Redonda de Arturo','dash.picks':'El Camelot de Arturo',
 'd.5':'Moatfolio es una herramienta educativa de Quantum Ridge Capital LLC. No ofrece asesoría de inversión personalizada. Los ejemplos son hipotéticos.'
 });
 

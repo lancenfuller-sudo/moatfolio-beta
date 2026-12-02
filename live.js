@@ -4,7 +4,7 @@
 const W = window.W, {M, L, o, money, nf, pct, esc, C} = W;
 const $ = id => document.getElementById(id);
 const A = () => o('Arthur', 'Arturo');
-W.ARTHUR.shares = {EXRAIL: 120, EXSODA: 200, EXINSR: 180, EXCNDY: 250};
+W.ARTHUR.shares = {JNJ: 25, LMT: 20, 'BRK.B': 20, ADBE: 25, EXRAIL: 120, EXSODA: 200, EXINSR: 180, EXCNDY: 250};
 /* ---- ET clock + session ---- */
 const fmt = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: false});
 W.et = () => { const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value])), h = (+p.hour) % 24, mins = h * 60 + +p.minute, wk = !['Sat', 'Sun'].includes(p.weekday);
@@ -54,7 +54,7 @@ let dashRange = '1D', dashChart, scrubbing = false;
 function dashHeader(idx, d) { const ps = W.universe(), {s, base} = d || {s: [], base: 1}; const v = idx == null ? s[s.length - 1] : s[idx], ch = v - base, p = ch / base, up = ch >= 0;
  $('dashNum').textContent = money(v, 2); const pl = $('dashPill'); if (pl) { pl.className = 'pill ' + (up ? 'up' : 'dn'); pl.textContent = pillHtml(ch, p); } const sub = $('dashSub'); if (sub) sub.textContent = idx == null ? `${dashRange === '1D' ? o('Today', 'Hoy') : dashRange}` : o('Scrubbing', 'Explorando');
  document.body.classList.toggle('up-day', up); document.body.classList.toggle('dn-day', !up); W.renderBuyPower && W.renderBuyPower(); }
-W.renderDash = () => { const cv = $('dashChart'); if (!cv) return; $('dashLabelTxt').textContent = o(`${A()}'s ${window.BRAND.name} value`, `Valor de ${window.BRAND.name} de ${A()}`); W.renderBuyPower && W.renderBuyPower(); W.renderHomeNews && W.renderHomeNews();
+W.renderDash = () => { const cv = $('dashChart'); if (!cv) return; const fl = $('dashExFlag'); if (fl) fl.textContent = o('Example portfolio — hypothetical, for education. Not a recommendation.', 'Portafolio de ejemplo — hipotético, con fines educativos. No es una recomendación.'); $('dashLabelTxt').textContent = o(`${A()}'s Camelot value`, `Valor del Camelot de ${A()}`); W.renderBuyPower && W.renderBuyPower(); W.renderHomeNews && W.renderHomeNews();
  document.querySelectorAll('#ranges button').forEach(b => b.classList.toggle('on', b.dataset.r === dashRange));
  if (!dashChart) dashChart = W.makeChart(cv, () => W.portSeries(W.universe(), dashRange), (i, d) => { scrubbing = i != null; dashHeader(i, d); }); dashChart.animate(); };
 /* ---- status bar + ticking ---- */
@@ -75,7 +75,7 @@ W.renderLiveAll = () => { status(); paint(); };
 const evts = W.liveEvents = [];
 W.liveNet = tk => Math.max(-2, Math.min(2, evts.filter(x => x.tk === tk && Date.now() - x.at < 36e5).reduce((q, x) => q + x.s, 0)));
 function nextEvent() { if (W.livePaused) return; const ps = W.universe(), e = W.et(), ses = e.ses === 'closed' ? 'post' : e.ses, p = ps[Math.floor(rngL() * ps.length)], x = rngL(), sentiment = x < .45 ? 1 : x < .75 ? 0 : -1;
- const pools = {pre: [[1, 'Guidance raised overnight', 'Guía elevada durante la noche'], [-1, 'Analyst downgrade', 'Rebaja de un analista'], [0, 'Earnings date confirmed', 'Fecha de resultados confirmada']], mkt: [[1, 'Insider purchase disclosed', 'Compra de un directivo divulgada'], [-1, 'Competitor price cut', 'Competidor recorta precios'], [0, 'Investor day scheduled', 'Día del inversionista programado']], post: [[1, 'Earnings beat after hours', 'Resultados superan lo esperado tras el cierre'], [-1, 'Earnings miss after hours', 'Resultados por debajo de lo esperado tras el cierre'], [0, 'Quarterly report filed', 'Reporte trimestral presentado']]}[ses], pick = pools.find(n => n[0] === sentiment) || pools[2];
+ const pools = {pre: [[1, 'Guidance raised overnight', 'Guía elevada durante la noche'], [-1, 'Analyst downgrade', 'Rebaja de un analista'], [0, 'Earnings date confirmed', 'Fecha de resultados confirmada']], mkt: [[1, 'Insider purchase disclosed', 'Compra de un directivo divulgada'], [-1, 'Competitor price cut', 'Competidor recorta precios'], [0, 'Investor day scheduled', 'Día del inversionista programado']], post: [[1, 'Earnings beat after hours', 'Resultados superan lo esperado tras el cierre'], [-1, 'Earnings miss after hours', 'Resultados por debajo de lo esperado tras el cierre'], [0, 'Quarterly report filed', 'Reporte trimestral presentado']]}[ses], pick = p.real ? [0, 'Simulated event, no real news', 'Evento simulado, sin noticias reales'] : (pools.find(n => n[0] === sentiment) || pools[2]);
  evts.unshift({tk: p.ticker, s: pick[0], m: M(pick[1], pick[2]), ses, at: Date.now()}); evts.length = Math.min(evts.length, 12);
  W.renderCam && W.renderCam(); W.renderThrone && !busy('throneBox') && W.renderThrone(); W.renderCouncil && !busy('council') && W.renderCouncil();
  W.toast(o(`${window.BRAND.owl.en} spotted: ${pick[1]} · ${p.ticker}`, `${window.BRAND.owl.es} detectó: ${pick[2]} · ${p.ticker}`)); }

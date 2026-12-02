@@ -9,6 +9,10 @@ W.RF = RF; W.CAP = CAP; W.COUNCIL_W = COUNCIL_W;
 W.ARTHUR = {goalMonthly: 1500, horizon: 20, risk: 'moderate', legacy: 500000, legacyYears: 25, start: 25000, monthly: 600, yield: 3.2, growth: 6, step: 2};
 /* ---- Extra example fundamentals for the EXAMPLE companies (all fictional) ---- */
 W.EXP = {
+ JNJ: {eps: 6.6, bvps: 34, fcfps: 8.5, g: 5, wacc: 7, ic: 27, estab: 5, beta: .5, vol: 15, mu: 7},
+ LMT: {eps: 27, bvps: 28, fcfps: 28, g: 4, wacc: 8, ic: 14, estab: 5, beta: .6, vol: 20, mu: 8},
+ 'BRK.B': {eps: 22, bvps: 330, fcfps: 18, g: 6, wacc: 8, ic: 40, estab: 5, beta: .9, vol: 17, mu: 9},
+ ADBE: {eps: 17, bvps: 40, fcfps: 20, g: 9, wacc: 9, ic: 30, estab: 4, beta: 1.2, vol: 30, mu: 11},
  EXRAIL: {eps: 6.4, bvps: 52, fcfps: 5.6, g: 6, wacc: 8, ic: 9, estab: 4, beta: .9, vol: 19, mu: 9},
  EXSODA: {eps: 3.1, bvps: 16, fcfps: 3.0, g: 5, wacc: 7, ic: 12, estab: 5, beta: .6, vol: 15, mu: 8},
  EXINSR: {eps: 3.6, bvps: 38, fcfps: 4.0, g: 6, wacc: 8.5, ic: 20, estab: 4, beta: .8, vol: 18, mu: 10},
@@ -45,7 +49,7 @@ const NEWS = {
  mkt: [[1, 'Insider purchase disclosed', 'Compra de un directivo divulgada'], [1, 'Buyback announced', 'Recompra de acciones anunciada'], [0, 'Investor day scheduled', 'Día del inversionista programado'], [0, 'Dividend declared, unchanged', 'Dividendo declarado, sin cambios'], [-1, 'Competitor price cut', 'Competidor recorta precios'], [-1, 'Insider sale disclosed', 'Venta de un directivo divulgada']],
  post: [[1, 'Earnings beat after hours', 'Resultados superan lo esperado tras el cierre'], [1, 'Dividend raised after the close', 'Dividendo aumentado tras el cierre'], [0, 'Annual letter published', 'Carta anual publicada'], [0, 'No filings today', 'Sin reportes hoy'], [-1, 'Earnings miss after hours', 'Resultados por debajo de lo esperado tras el cierre'], [-1, 'Regulatory inquiry disclosed', 'Consulta regulatoria divulgada']]
 };
-W.news = (p, ses) => { const day = new Date().toISOString().slice(0, 10), r = W.rng(p.ticker + ses + day + 'news'), x = r(), list = NEWS[ses], band = x < .33 ? 1 : x < .73 ? 0 : -1, pool = list.filter(n => n[0] === band), n = pool[Math.floor(r() * pool.length)]; return {s: n[0], m: M(n[1], n[2]), ses}; };
+W.news = (p, ses) => { if (p.real) return {s: 0, m: M('Simulated headline: no real news (example data)', 'Titular simulado: sin noticias reales (datos de ejemplo)'), ses}; const day = new Date().toISOString().slice(0, 10), r = W.rng(p.ticker + ses + day + 'news'), x = r(), list = NEWS[ses], band = x < .33 ? 1 : x < .73 ? 0 : -1, pool = list.filter(n => n[0] === band), n = pool[Math.floor(r() * pool.length)]; return {s: n[0], m: M(n[1], n[2]), ses}; };
 W.alerts = (ps, ses) => ps.map(p => ({p, ...W.news(p, ses)}));
 /* ---- Camelot Score components ---- */
 const dcfOf = (P) => { if (P.fcfps <= 0) return 0; const r = Math.max(P.wacc, 6) / 100, g = clamp(P.g, 0, 12) / 100, gt = .03; let pv = 0, x = P.fcfps; for (let k = 1; k <= 10; k++) { x *= 1 + g; pv += x / (1 + r) ** k; } return pv + x * (1 + gt) / (r - gt) / (1 + r) ** 10; };
@@ -120,6 +124,6 @@ W.demoCalls = () => { const d = n => Date.now() - n * 864e5; return [
  {tk: 'EXINSR', call: 'buy', thesis: M('Float that compounds, run by honest stewards.', 'Un flotante que se capitaliza, dirigido por administradores honestos.'), at: d(15), demo: 1},
  {tk: 'EXHYPE', call: 'avoid', thesis: M('Outside my circle of competence. Passing.', 'Fuera de mi círculo de competencia. Paso.'), at: d(22), demo: 1}]; };
 W.callLog = () => calls.length ? calls : W.demoCalls();
-W.universe = () => { const ps = W.picks(); return ps.length ? ps : W.EX.slice(0, 4).map(e => ({...e, ex: 1})); };
+W.universe = () => { const ps = W.picks(); return ps.length ? ps : W.EX.slice(0, 3).map(e => ({...e, ex: 1})); };
 W.flowLink = FF;
 })();

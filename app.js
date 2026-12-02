@@ -17,15 +17,15 @@ function applyI18n() { document.documentElement.lang = W.lang === 'es' ? 'es' : 
  document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND.name); document.querySelectorAll('a.brand').forEach(e => e.setAttribute('aria-label', BRAND.name));
  document.querySelectorAll('img[alt*="{"]').forEach(e => { e.dataset.alt = e.dataset.alt || e.alt; e.alt = W.tok(e.dataset.alt); }); }
 /* ---------- The Watchtower (illustrative, seeded) ---------- */
-W.renderNW = () => { const real = W.picks(), ps = real.length ? real : W.EX.slice(0, 4).map(e => ({...e, ex: 1}));
+W.renderNW = () => { const real = W.picks(), ps = real.length ? real : W.EX.slice(0, 3).map(e => ({...e, ex: 1}));
  $('nwTitle').textContent = t({pre: 'nw.preT', mkt: 'nw.mktT', post: 'nw.postT'}[nwS]);
  $('nwEx').textContent = real.length ? '' : t('nw.ex'); $('nwEx').style.display = real.length ? 'none' : '';
  const day = new Date().toISOString().slice(0, 10), news = t('nw.news'), ev = t('nw.events'), ck = t('nw.checks');
  $('nwGrid').innerHTML = ps.map((p, i) => { const r = W.rng(p.ticker + nwS + day), mv = (r() - .45) * (nwS === 'mkt' ? 3.2 : 1.8), up = mv >= 0, price = p.price * (1 + mv / 100), buy = p.iv * .8, gap = price / buy - 1;
   const vals = [100]; for (let k = 0; k < 20; k++) vals.push(vals[k] * (1 + (r() - .5 + mv / 40) * .012));
   const pick = a => a[Math.floor(r() * a.length)];
-  const items = nwS === 'pre' ? [`${t('nw.over')}: ${L(W.news(p, 'pre').m)}`, `${t('nw.vsbuy')}: ${t(gap >= 0 ? 'nw.above' : 'nw.below', {d: pct(Math.abs(gap), 0)})}`, `${t('nw.check')}: ${ck[0]}`]
-   : nwS === 'mkt' ? [`${t('nw.range')}: ${money(price * (1 - r() * .012), 2)} – ${money(price * (1 + r() * .012), 2)}`, `${t('nw.vol')}: ${nf(70 + r() * 60, 0)}%`, `${t('nw.mos')}: ${pct((p.iv - price) / p.iv, 0)}`]
+  const items = nwS === 'pre' ? [`${t('nw.over')}: ${L(W.news(p, 'pre').m)}`, (p.real ? `${t('nw.check')}: ${ck[1]}` : `${t('nw.vsbuy')}: ${t(gap >= 0 ? 'nw.above' : 'nw.below', {d: pct(Math.abs(gap), 0)})}`), `${t('nw.check')}: ${ck[0]}`]
+   : nwS === 'mkt' ? [`${t('nw.range')}: ${money(price * (1 - r() * .012), 2)} – ${money(price * (1 + r() * .012), 2)}`, `${t('nw.vol')}: ${nf(70 + r() * 60, 0)}%`, (p.real ? `${t('nw.check')}: ${ck[1]}` : `${t('nw.mos')}: ${pct((p.iv - price) / p.iv, 0)}`)]
    : [`${t('nw.close')}: ${money(price, 2)}`, `${t('nw.filing')}: ${L(W.news(p, 'post').m)}`, `${t('nw.check')}: ${ck[2]}`];
   return `<div class="nw-card" style="animation-delay:${i * 70}ms"><div class="top"><span class="tk">${esc(p.ticker)}${p.ex ? ` <span class="ex">${t('ex')}</span>` : ''}</span><span class="mv ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} ${pct(Math.abs(mv) / 100, 2)}</span></div><small class="muted">${t('nw.ind')} · ${esc(L(p.name))}</small>${W.spark(vals, up)}<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`; }).join('');
  $('nwWisdom').textContent = t({pre: 'nw.wPre', mkt: 'nw.wMkt', post: 'nw.wPost'}[nwS]); W.nwSession = nwS; W.renderCam && W.renderCam(); };

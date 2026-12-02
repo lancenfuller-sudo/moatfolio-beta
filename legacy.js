@@ -9,9 +9,13 @@ const mean = a => a.reduce((s, x) => s + x, 0) / (a.length || 1), sdv = a => { c
 const RF = W.RF || .04, CAP = W.CAP || .35, INFL = .03, FF = 'https://flowfund.ai';
 const T = a => o(a[0], a[1]);
 /* ---------- example sectors + extended example fundamentals (all fictional, hand-set so the demo is stable) ---------- */
-const SECTOR = {EXRAIL: ['Industrials', 'Industriales'], EXSODA: ['Consumer staples', 'Consumo básico'], EXINSR: ['Financials', 'Financieras'], EXCNDY: ['Consumer staples', 'Consumo básico'], EXADR: ['Communications', 'Comunicaciones'], EXUTIL: ['Utilities', 'Servicios públicos'], EXHYPE: ['Technology', 'Tecnología']};
+const SECTOR = {JNJ: ['Health care', 'Salud'], LMT: ['Industrials (aerospace & defense)', 'Industriales (aeroespacial y defensa)'], 'BRK.B': ['Financials (conglomerate)', 'Financieras (conglomerado)'], ADBE: ['Technology', 'Tecnología'], EXRAIL: ['Industrials', 'Industriales'], EXSODA: ['Consumer staples', 'Consumo básico'], EXINSR: ['Financials', 'Financieras'], EXCNDY: ['Consumer staples', 'Consumo básico'], EXADR: ['Communications', 'Comunicaciones'], EXUTIL: ['Utilities', 'Servicios públicos'], EXHYPE: ['Technology', 'Tecnología']};
 W.sectorOf = c => SECTOR[c.ticker] || (c.sector ? [c.sector, c.sector] : ['Other (example)', 'Otro (ejemplo)']);
 const EXF = {
+ JNJ: {roicYrs: 10, gmSd: 1.0, pricing: 4, da: 2.0, mcx: 1.7, ret: 1.4, bb: .5, capB: 645, cr: 1.0, ltd: 1.4, loss: 0, g10: 60, simple: 3, rDisr: 3, rKey: 1, rReg: 4, incent: 4, adv: 2200},
+ LMT: {roicYrs: 10, gmSd: 1.0, pricing: 3, da: 1.3, mcx: 1.7, ret: 1.2, bb: 1.1, capB: 110, cr: 1.1, ltd: 1.8, loss: 0, g10: 60, simple: 3, rDisr: 2, rKey: 1, rReg: 5, incent: 4, adv: 700},
+ 'BRK.B': {roicYrs: 7, gmSd: 2.5, pricing: 4, da: 3.0, mcx: 3.5, ret: 1.6, bb: .3, capB: 1000, cr: 3.0, ltd: .6, loss: 0, g10: 120, simple: 3, rDisr: 2, rKey: 3, rReg: 3, incent: 5, adv: 2500},
+ ADBE: {roicYrs: 10, gmSd: 1.0, pricing: 4, da: .8, mcx: .3, ret: 1.5, bb: 1.4, capB: 150, cr: 1.1, ltd: .5, loss: 0, g10: 180, simple: 4, rDisr: 4, rKey: 2, rReg: 3, incent: 3, adv: 1500},
  EXRAIL: {roicYrs: 8, gmSd: 1.5, pricing: 4, da: 3.0, mcx: 3.4, ret: 1.3, bb: .6, capB: 85, cr: 1.1, ltd: 1.6, loss: 0, g10: 70, simple: 4, rDisr: 2, rKey: 2, rReg: 3, incent: 4, adv: 450},
  EXSODA: {roicYrs: 10, gmSd: .8, pricing: 5, da: .6, mcx: .5, ret: 1.5, bb: .8, capB: 210, cr: 1.3, ltd: .9, loss: 0, g10: 85, simple: 5, rDisr: 2, rKey: 1, rReg: 2, incent: 5, adv: 900},
  EXINSR: {roicYrs: 7, gmSd: 3.0, pricing: 3, da: .3, mcx: .3, ret: 1.4, bb: .7, capB: 40, cr: 2.2, ltd: .3, loss: 0, g10: 60, simple: 3, rDisr: 2, rKey: 3, rReg: 4, incent: 5, adv: 160},
@@ -140,7 +144,7 @@ W.legacyHoldings = () => {
  const S = W.paper ? W.paper.state() : null, pos = S ? S.pos : {}, all = (W.EX || []).concat(W.allCands ? W.allCands() : []), look = tk => all.find(c => c.ticker === tk);
  const pr = Object.entries(pos).map(([tk, p]) => { const c = look(tk); return c ? {c, mv: p.sh * W.livePrice(c)} : null; }).filter(Boolean);
  let src = 'practice', list = pr;
- if (!pr.length) { src = 'example'; list = (W.picks().length ? W.picks() : W.EX.slice(0, 4)).map(c => ({c, mv: ((W.ARTHUR.shares || {})[c.ticker] || 100) * W.livePrice(c)})); }
+ if (!pr.length) { src = 'example'; list = (W.picks().length ? W.picks() : W.EX.slice(0, 3)).map(c => ({c, mv: ((W.ARTHUR.shares || {})[c.ticker] || 100) * W.livePrice(c)})); }
  const tot = list.reduce((s, h) => s + h.mv, 0) || 1; return {src, list: list.map(h => ({c: h.c, w: h.mv / tot}))};
 };
 function pfCtx(H) { // combined-series context
@@ -173,7 +177,7 @@ function radar(sc, sz = 240) { const cx = sz / 2, cy = sz / 2 + 4, R = sz / 2 - 
  return `<svg class="lg-radar" viewBox="0 0 ${sz} ${sz + 8}" role="img" aria-label="${esc(o('Five-pillar radar chart', 'Gráfico radar de cinco pilares'))}">${[.25, .5, .75, 1].map(f => `<polygon points="${poly(f)}" fill="none" stroke="#2b2b31" stroke-width="1"/>`).join('')}${PILL.map((_, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1d1d21"/>`; }).join('')}
  <polygon points="${data}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>
  ${sc.pillars.map((p, i) => { const [x, y] = pt(i, Math.max(.04, p.score / 100)), [lx, ly] = pt(i, 1.2), a = Math.cos(ang(i)); return `<g class="lg-pt" data-lg-pillar="${p.id}" tabindex="0" role="button" aria-label="${esc(pillN(p.id))} ${Math.round(p.score)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${col(p.st)}"/><text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${Math.abs(a) < .2 ? 'middle' : a > 0 ? 'start' : 'end'}" fill="#a1a1a8" font-size="11" font-weight="600">${esc(pillN(p.id))}</text><text x="${lx.toFixed(1)}" y="${(ly + 11).toFixed(1)}" text-anchor="${Math.abs(a) < .2 ? 'middle' : a > 0 ? 'start' : 'end'}" fill="${col(p.st)}" font-size="13" font-weight="700">${Math.round(p.score)}</text></g>`; }).join('')}</svg>`; }
-const srcLabel = sc => sc.src === 'practice' ? o('Scoring your practice portfolio (simulated)', 'Puntuando tu portafolio de práctica (simulado)') : o("Scoring Arthur's example Moatfolio", 'Puntuando el Moatfolio de ejemplo de Arturo');
+const srcLabel = sc => sc.src === 'practice' ? o('Scoring your practice portfolio (simulated)', 'Puntuando tu portafolio de práctica (simulado)') : o("Arthur's Camelot — example portfolio, hypothetical, for education. Not a recommendation.", 'El Camelot de Arturo — portafolio de ejemplo, hipotético, con fines educativos. No es una recomendación.');
 function cardHTML(sc, id) { if (!sc) return ''; const c = col(sc.st);
  return `<section class="lg-card" id="${id}" aria-label="Camelot Score"><div class="lg-top"><div><p class="lg-eye">${esc(o('Camelot Score · 5 pillars', 'Puntaje Camelot · 5 pilares'))} <span class="tag-ex">${esc(o('EXAMPLE', 'EJEMPLO'))}</span></p><button type="button" class="lg-num" data-lg-overall style="color:${c}">${Math.round(sc.overall)}<small>/100</small></button><span class="vote lg-st" style="color:${c}">${esc(W.statName(sc.st))} ${esc(o('this test', 'esta prueba'))}</span></div>${radar(sc, 230)}</div>
  <p class="lg-src">${esc(srcLabel(sc))} · ${esc(o('educational score, not a recommendation', 'puntaje educativo, no una recomendación'))}</p>

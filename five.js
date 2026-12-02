@@ -3,6 +3,11 @@
 const W = window.W, {t, M, L, o, money, nf, pct, esc, C, SLICE} = W;
 const KEY = window.BRAND.key + '.candidates.v1';
 W.EX = [
+ /* Arthur's Camelot: three well-known companies used ONLY as hypothetical teaching examples. Every figure below is a rounded, illustrative SAMPLE input (not current, not sourced, not a valuation opinion). */
+ {ticker: 'LMT', real: 1, role: 'Core', name: M('Lockheed Martin (LMT)', 'Lockheed Martin (LMT)'), price: 600, iv: 600, roic: 29, de: 2.0, fcf: 10, yield: 2.8, divyrs: 22, moat: 4, mgmt: 4, circle: true},
+ {ticker: 'BRK.B', real: 1, role: 'Core', name: M('Berkshire Hathaway Class B (BRK.B)', 'Berkshire Hathaway Clase B (BRK.B)'), price: 575, iv: 575, roic: 17, de: 0.2, fcf: 10, yield: 0, divyrs: 0, moat: 5, mgmt: 5, circle: true},
+ {ticker: 'ADBE', real: 1, role: 'Growth', name: M('Adobe (ADBE)', 'Adobe (ADBE)'), price: 220, iv: 220, roic: 50, de: 0.6, fcf: 10, yield: 0, divyrs: 0, moat: 4, mgmt: 4, circle: true},
+ {ticker: 'JNJ', real: 1, role: 'Income', name: M('Johnson & Johnson (JNJ)', 'Johnson & Johnson (JNJ)'), price: 270, iv: 270, roic: 22, de: 0.55, fcf: 10, yield: 2.0, divyrs: 64, moat: 4, mgmt: 4, circle: true},
  {ticker: 'EXRAIL', name: M('Example Rail Co.', 'Ferrocarril Ejemplo'), price: 92, iv: 140, roic: 16, de: 0.8, fcf: 10, yield: 2.4, divyrs: 15, moat: 5, mgmt: 4, circle: true},
  {ticker: 'EXSODA', name: M('Example Beverage Co.', 'Bebidas Ejemplo'), price: 58, iv: 74, roic: 24, de: 1.2, fcf: 10, yield: 3.1, divyrs: 30, moat: 5, mgmt: 4, circle: true},
  {ticker: 'EXINSR', name: M('Example Insurance Group', 'Grupo Asegurador Ejemplo'), price: 41, iv: 63, roic: 14, de: 0.3, fcf: 9, yield: 1.9, divyrs: 11, moat: 4, mgmt: 5, circle: true},
@@ -23,7 +28,8 @@ W.score = c => { const mos = (c.iv - c.price) / c.iv; let s = c.moat / 5 * 20;
  const v = !c.circle ? 'r' : s >= 80 ? 'g' : s >= 65 ? 'y' : 'r';
  return {s, mos, v, vk: !c.circle ? 'v.rc' : 'v.' + v}; };
 let st; try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
-if (!st) st = {cands: W.EX.map(e => ({...e, ex: 1})), picks: ['EXRAIL', 'EXSODA', 'EXINSR', 'EXCNDY'], demo: 1}; /* Arthur's example Moatfolio on first launch */
+if (!st) st = {cands: W.EX.map(e => ({...e, ex: 1})), picks: ['LMT', 'BRK.B', 'ADBE', 'JNJ'], demo: 3}; /* Arthur's Camelot (example) on first launch */
+if (st.demo && st.demo !== 3 && !st.picks.includes('LMT')) st = {cands: W.EX.map(e => ({...e, ex: 1})), picks: ['LMT', 'BRK.B', 'ADBE', 'JNJ'], demo: 3}; /* migrate old example state */
 W.allCands = () => st.cands;
 const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 W.picks = () => st.picks.map(tk => st.cands.find(c => c.ticker === tk)).filter(Boolean);
@@ -50,12 +56,38 @@ W.renderFive = () => {
  document.getElementById('pfYield').textContent = ay == null ? '–' : pct(ay / 100);
  document.getElementById('pfMos').textContent = am == null ? '–' : pct(am, 0);
  donut(); renderDashPicks(); };
-function renderDashPicks() { const ps = W.picks(), pc = document.getElementById('pickCards'), wm = document.getElementById('watchMini');
+const ROLE = {Core: ['Core', 'Base'], Growth: ['Growth', 'Crecimiento'], Income: ['Income', 'Ingresos']};
+const role = p => { const r = ROLE[p.role] || [p.role, p.role]; return o(r[0], r[1]); };
+/* QRC 6-factor screen (F1-F6): EXAMPLE educational snapshot, 2 Dec 2026, S&P Global Market Intelligence via StockAnalysis.com. p = Passes, w = Watch, f = Fails. */
+const SCREEN = {
+ LMT: [['f', '1.5x'], ['p', '$9.9B'], ['f', '+7.9%'], ['p', '+43%'], ['p', '87%'], ['f', '2.2']],
+ 'BRK.B': [['p', 'cash'], ['p', '$119B'], ['f', '+6.2%'], ['w', '-4%'], ['p', '96%'], ['f', 'n/m']],
+ ADBE: [['p', '0.1x'], ['p', '$9.9B'], ['f', '+12%'], ['p', '+12%'], ['f', '61%'], ['p', '0.7']],
+ JNJ: [['p', '0.8x'], ['p', '$34B'], ['f', '+7.8%'], ['w', '+5%'], ['p', '93%'], ['f', '5.0']]
+};
+const FNAMES = () => [o('Net debt / EBITDA below 1.0x', 'Deuda neta / EBITDA menor a 1.0x'), o('EBITDA above zero', 'EBITDA mayor a cero'), o('Revenue growth above 20%', 'Crecimiento de ingresos mayor a 20%'), o('EPS positive and improving', 'BPA positivo y mejorando'), o('Price at 70% to 100% of 52-week high', 'Precio entre 70% y 100% del máximo de 52 semanas'), o('Forward PEG below 1.0', 'PEG a futuro menor a 1.0')];
+const SYM = {p: '✓', w: '!', f: '✕'}, STXT = () => ({p: o('Passes', 'Pasa'), w: o('Watch', 'Vigilar'), f: o('Fails', 'Falla')});
+function screenTable(ps) { const fn = FNAMES(), st2 = STXT(), rows = ps.filter(p => SCREEN[p.ticker]); if (!rows.length) return '';
+ const cnt = k => SCREEN[k].filter(x => x[0] === 'p').length;
+ return `<div class="sc-wrap"><p class="sc-h"><b>${esc(o('The knights check each example · QRC 6-factor screen', 'Los caballeros revisan cada ejemplo · filtro QRC de 6 factores'))}</b></p>
+ <table class="sc-t" aria-label="QRC screen"><thead><tr><th></th>${[1, 2, 3, 4, 5, 6].map(i => `<th title="${esc(fn[i - 1])}">F${i}</th>`).join('')}</tr></thead><tbody>
+ ${rows.map(p => `<tr><th scope="row">${esc(p.ticker)}<small>${cnt(p.ticker)}/6</small></th>${SCREEN[p.ticker].map((x, i) => `<td class="${x[0]}" title="${esc('F' + (i + 1) + ' ' + fn[i] + ': ' + st2[x[0]])}" aria-label="${esc('F' + (i + 1) + ' ' + st2[x[0]] + ' ' + x[1])}"><i>${SYM[x[0]]}</i>${esc(x[1])}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <ol class="sc-leg">${fn.map((n, i) => `<li><b>F${i + 1}</b> ${esc(n)}</li>`).join('')}</ol>
+ <p class="cn-why">${esc(o('No example here passes all six. That is the lesson: mature, wide-moat businesses rarely clear F3 (growth above 20%), and a stock far below its 52-week high trips F5. The screen is a teaching tool; each knight reads a different part of the business.', 'Ningún ejemplo aquí pasa los seis. Esa es la lección: los negocios maduros con foso amplio rara vez superan F3 (crecimiento mayor a 20%), y una acción muy por debajo de su máximo de 52 semanas falla F5. El filtro es una herramienta de enseñanza; cada caballero lee una parte distinta del negocio.'))}</p>
+ <p class="cn-fine">${esc(o('Example snapshot, 2 Dec 2026, from S&P Global Market Intelligence via StockAnalysis.com. Educational only; figures are not current. BRK.B "cash" = net cash. n/m = not meaningful.', 'Muestra de ejemplo, 2 dic 2026, de S&P Global Market Intelligence vía StockAnalysis.com. Solo educativo; las cifras no están actualizadas. BRK.B "cash" = caja neta. n/m = no significativo.'))}</p></div>`; }
+function camelotNote() { const el = document.getElementById('camelotNote'); if (!el) return; const ps = W.picks().filter(p => p.real);
+ if (!ps.length) { el.innerHTML = ''; return; }
+ el.innerHTML = `<p class="cn-flag">${esc(o('Example portfolio — hypothetical, for education. Not a recommendation.', 'Portafolio de ejemplo — hipotético, con fines educativos. No es una recomendación.'))}</p>
+ <ul class="cn-list">${ps.map(p => `<li><b>${esc(p.ticker)}</b> <span>${esc(role(p))}</span> <em>${p.yield > 0 ? esc(o('Example yield', 'Rendimiento de ejemplo')) + ' ' + p.yield.toFixed(1) + '%' : esc(o('No dividend (example)', 'Sin dividendo (ejemplo)'))}</em></li>`).join('')}</ul>
+ <p class="cn-why"><b>${esc(o('Why an Income holding?', '¿Por qué una posición de ingresos?'))}</b> ${esc(o('A dividend payer sends part of its profits to its owners as cash, which can balance holdings that reinvest everything. Dividends can be changed or cut, and yields move with price.', 'Una empresa que paga dividendos envía parte de sus utilidades a sus dueños en efectivo, lo que puede equilibrar posiciones que reinvierten todo. Los dividendos pueden cambiar o recortarse, y el rendimiento se mueve con el precio.'))}</p>
+ ${screenTable(ps)}
+ <p class="cn-fine">${esc(o('Prices, yields and scores are rounded sample inputs for teaching, not current market data.', 'Los precios, rendimientos y puntajes son datos de muestra redondeados para enseñar, no datos de mercado actuales.'))}</p>`; }
+function renderDashPicks() { camelotNote(); const ps = W.picks(), pc = document.getElementById('pickCards'), wm = document.getElementById('watchMini');
  const heads = document.querySelectorAll('#dash .side-head');
  if (heads[0]) heads[0].innerHTML = `<h3>${o('Stocks', 'Acciones')}</h3><a href="#five" class="link">${o('See all', 'Ver todo')}</a>`;
  if (heads[1]) heads[1].innerHTML = `<h3>${o('Lists', 'Listas')}</h3>`;
  const row = (p) => { const d = W.dayChg(p), ser = W.series(p, '1D'), up = ser.s[ser.s.length - 1] >= ser.base;
-  return `<a class="srow" href="#" data-open="${esc(p.ticker)}"><span class="t"><b>${esc(p.ticker)}</b><small>${nm(p)}</small></span>${W.spark(ser.s, up)}<span class="right"><span class="px" data-px="${esc(p.ticker)}">${money(W.livePrice(p), 2)}</span><span class="pill sm ${d.abs >= 0 ? 'up' : 'dn'}" data-sm="1" data-chg="${esc(p.ticker)}">${d.abs >= 0 ? '▲' : '▼'} ${pct(Math.abs(d.pct), 2)}</span></span></a>`; };
+  return `<a class="srow" href="#" data-open="${esc(p.ticker)}"><span class="t"><b>${esc(p.ticker)}</b><small>${nm(p)}${p.role ? ` · <em class="role-tag">${esc(role(p))}</em>` : ''}</small></span>${W.spark(ser.s, up)}<span class="right"><span class="px" data-px="${esc(p.ticker)}">${money(W.livePrice(p), 2)}</span><span class="pill sm ${d.abs >= 0 ? 'up' : 'dn'}" data-sm="1" data-chg="${esc(p.ticker)}">${d.abs >= 0 ? '▲' : '▼'} ${pct(Math.abs(d.pct), 2)}</span></span></a>`; };
  pc.innerHTML = ps.length ? ps.map(row).join('') : `<p class="empty-p">${t('dash.empty')}</p>`;
  const wl = (st.cands.length ? st.cands : W.EX.slice(0, 4).map(e => ({...e, ex: 1}))).slice(0, 5);
  wm.innerHTML = wl.map(c => { const r = W.score(c), ser = W.series(c, '1D'), up = ser.s[ser.s.length - 1] >= ser.base;
@@ -69,7 +101,7 @@ W.initFive = () => {
  const fill = () => { const c = st.cands.find(x => x.ticker === f.ticker.value) || W.EX.find(x => x.ticker === f.ticker.value); if (!c) return; ['price','iv','roic','de','fcf','yield','divyrs','moat','mgmt'].forEach(n => f[n].value = c[n]); f.circle.checked = !!c.circle; document.getElementById('moatOut').textContent = c.moat; document.getElementById('mgmtOut').textContent = c.mgmt; ['eps','bvps','fcfps','g','wacc','ic','estab','beta','vol','mu'].forEach(k => f['a_' + k].value = (c.adv && c.adv[k] != null) ? c.adv[k] : ''); };
  W.fillEx = () => { const sel = f.ticker, cur = sel.value; sel.innerHTML = W.EX.map(e => `<option value="${e.ticker}">${e.ticker} · ${esc(L(e.name))}</option>`).join(''); sel.value = cur || W.EX[0].ticker; fill(); };
  f.ticker.addEventListener('change', fill); W.fillEx();
- document.getElementById('loadExamples').addEventListener('click', () => { const ex = W.EX.map(e => ({...e, ex: 1})); st.cands = ex; st.picks = ['EXRAIL', 'EXSODA', 'EXINSR', 'EXCNDY']; save(); W.renderFive(); W.renderNW && W.renderNW(); W.toast(t('t.ex')); });
+ document.getElementById('loadExamples').addEventListener('click', () => { const ex = W.EX.map(e => ({...e, ex: 1})); st.cands = ex; st.picks = ['LMT', 'BRK.B', 'ADBE', 'JNJ']; save(); W.renderFive(); W.renderNW && W.renderNW(); W.toast(t('t.ex')); });
 
  document.addEventListener('click', e => { const a = e.target.closest('[data-add]'), d = e.target.closest('[data-del]');
   if (a) addPick(a.dataset.add);
